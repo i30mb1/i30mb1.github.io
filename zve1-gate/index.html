@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZV-E1 Gate — снимай всю матрицу Sony ZV-E1</title>
-<meta name="description" content="Приложение для Android включает на Sony ZV-E1 запись open gate 3:2 (3840×2560): на 18% больше кадра. С телефона, без компьютера.">
+<meta name="description" content="Приложение для Android включает на Sony ZV-E1 запись open gate 3:2 — до 4224×2816 пиксель в пиксель: на 18% больше кадра. С телефона, без компьютера.">
 <meta property="og:title" content="ZV-E1 Gate — снимай всю матрицу">
 <meta property="og:description" content="Open gate 3:2 на Sony ZV-E1 с телефона: на 18% больше кадра, без компьютера.">
 <meta name="theme-color" content="#0C0D0F">
@@ -142,7 +142,7 @@ footer a { color: var(--muted); }
   <div class="stage" id="stage">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="flat" aria-hidden="true"><img src="poster.jpg" alt=""></div>
-    <span class="callout" id="cUp" aria-hidden="true">↑ +200 px</span><span class="callout" id="cDn" aria-hidden="true">↓ +200 px</span>
+    <span class="callout" id="cUp" aria-hidden="true">↑ +328 px</span><span class="callout" id="cDn" aria-hidden="true">↓ +328 px</span>
     <nav><b>ZV-E1 <span>Gate</span></b><a href="https://github.com/i30mb1/zve1-gate">GitHub</a></nav>
 
     <div class="layer">
@@ -159,11 +159,11 @@ footer a { color: var(--muted); }
       <div class="cap"><span class="k">01 · матрица</span><h2>Камера видит кадр 3:2</h2><p>Матрица ZV-E1 почти квадратная: 36 × 24 мм.</p></div>
       <div class="cap"><span class="k">02 · обычное 4K</span><h2>А пишет только полосу 16:9</h2><p>Верх и низ матрицы просто выбрасываются.</p>
         <div class="chips"><span class="chip">3840 × 2160</span><span class="chip r">−16% высоты</span></div></div>
-      <div class="cap"><span class="k">03 · open gate</span><h2>Мод открывает всю высоту</h2><p>Файл 3840 × 2560, кадр 3:2 — как у плёнки.</p>
-        <div class="chips"><span class="chip a" id="rows">3840 × 2560</span><span class="chip g">+18% кадра</span></div></div>
+      <div class="cap"><span class="k">03 · open gate</span><h2>Мод открывает всю высоту</h2><p>Файл 4224 × 2816 — каждый пиксель матрицы, кадр 3:2 как у плёнки.</p>
+        <div class="chips"><span class="chip a" id="rows">4224 × 2816</span><span class="chip g">+18% кадра</span></div></div>
       <div class="cap"><span class="k">04 · настоящий клип</span><h2>Снято на ZV-E1 с этим модом</h2><p>Файл с камеры: 3840 × 2560, XAVC S-I 4K, 24p.</p></div>
-      <div class="cap"><span class="k">05 · вертикаль</span><h2>Reels и Shorts без потерь</h2><p>Вертикаль 9:16 из open gate — 1440 × 2560.</p>
-        <div class="chips"><span class="chip g">+40% пикселей</span><span class="chip">чем из обычного 4K</span></div></div>
+      <div class="cap"><span class="k">05 · вертикаль</span><h2>Reels и Shorts без потерь</h2><p>Вертикаль 9:16 из полного кадра — 1584 × 2816.</p>
+        <div class="chips"><span class="chip g">+70% пикселей</span><span class="chip">чем из обычного 4K</span></div></div>
 
       <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="scroll" id="hint" aria-hidden="true">листай<i></i></div>
@@ -175,8 +175,8 @@ footer a { color: var(--muted); }
   <section>
     <h2 class="sh">Три шага</h2>
     <ol class="steps">
-      <li><div>Вынь аккумулятор на 10 секунд<small>Вставь обратно и включи камеру в режиме фото</small></div></li>
-      <li><div>Подключи камеру к телефону<small>Кабелем USB-C. В камере USB-режим Mass Storage</small></div></li>
+      <li><div>Включи камеру<small>Аккумулятор лучше зарядить</small></div></li>
+      <li><div>Подключи её к телефону<small>Кабелем USB-C, на камере выбери MSC</small></div></li>
       <li><div>Нажми «Поставить»<small>Дождись галочек и снимай</small></div></li>
     </ol>
     <p class="undo">Вернуть всё как было — <b>снова вынуть аккумулятор</b>. Прошивка не меняется.</p>
@@ -190,18 +190,18 @@ footer a { color: var(--muted); }
           <li class="d">Sony ZV-E1 <small>прошивка 2.02</small></li>
           <li class="d">Камера NTSC <small>с 4K 24p; PAL не подходит</small></li>
           <li class="d">Android 12+ <small>и кабель USB-C</small></li>
-          <li class="d">Заряженный аккумулятор</li>
+          <li class="d">Карта V90 <small>для XAVC S-I 4K</small></li>
         </ul>
       </div>
       <div class="card">
         <h3>Как снимать</h3>
         <ul>
-          <li class="y">XAVC HS 4K <small>24p</small></li>
-          <li class="y">XAVC S 4K <small>24p</small></li>
-          <li class="y">XAVC S-I 4K <small>24p, включи «S-I» в приложении</small></li>
+          <li class="y">XAVC S-I 4K 24p <small>полный кадр 4224 × 2816</small></li>
+          <li class="y">XAVC HS / S 4K 24p <small>выключи в приложении «Полный кадр» — будет 3840 × 2560</small></li>
           <li class="n">50p и 60p <small>камера зависает</small></li>
+          <li class="n">Смотреть снятое на камере <small>только на компьютере</small></li>
         </ul>
-        <p class="note">Перед записью загляни в меню: формат и 24p.</p>
+        <p class="note">Формат выбери до установки мода и не меняй, пока он стоит.</p>
       </div>
     </div>
   </section>
@@ -266,7 +266,7 @@ fetch("https://api.github.com/repos/i30mb1/zve1-gate/releases/latest")
       dots[i].classList.toggle("on", p >= a && p < b);
     });
     const ph = window.storyPhases(p);
-    rows.textContent = "3840 × " + Math.round(2160 + 400 * ph.gate);
+    rows.textContent = Math.round(3840 + 384 * ph.gate) + " × " + Math.round(2160 + 656 * ph.gate);
     stage.style.setProperty("--gate", ph.gate);
     stage.style.setProperty("--img", ph.img);
   };
@@ -506,7 +506,7 @@ function frame(now) {
 
   composer.render();
 
-  // метки «+200 px» в добавленных полосах
+  // метки «+328 px» в добавленных полосах
   const co = ph.gate * Math.pow(1 - ph.zoom, 3);
   for (const [el, y] of [[cUp, .92], [cDn, -.92]]) {
     el.style.opacity = co;
