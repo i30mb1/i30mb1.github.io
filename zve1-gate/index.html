@@ -161,7 +161,7 @@ footer a { color: var(--muted); }
         <div class="chips"><span class="chip">3840 × 2160</span><span class="chip r">−16% высоты</span></div></div>
       <div class="cap"><span class="k">03 · open gate</span><h2>Мод открывает всю высоту</h2><p>Файл 4224 × 2816 — каждый пиксель матрицы, кадр 3:2 как у плёнки.</p>
         <div class="chips"><span class="chip a" id="rows">4224 × 2816</span><span class="chip g">+18% кадра</span></div></div>
-      <div class="cap"><span class="k">04 · настоящий клип</span><h2>Снято на ZV-E1 с этим модом</h2><p>Файл с камеры: 3840 × 2560, XAVC S-I 4K, 24p.</p></div>
+      <div class="cap"><span class="k">04 · настоящий клип</span><h2>Снято на ZV-E1 с этим модом</h2><p>Прямо с камеры: XAVC S-I 4K, 24p, кадр 3:2.</p></div>
       <div class="cap"><span class="k">05 · вертикаль</span><h2>Reels и Shorts без потерь</h2><p>Вертикаль 9:16 из полного кадра — 1584 × 2816.</p>
         <div class="chips"><span class="chip g">+70% пикселей</span><span class="chip">чем из обычного 4K</span></div></div>
 
@@ -417,7 +417,7 @@ scene.add(dust);
 const key = new THREE.DirectionalLight(0xfff1dc, .9); key.position.set(-3, 4, 5); scene.add(key);
 const warm = new THREE.PointLight(0xffa640, 5, 10, 2); warm.position.set(3.4, 2.4, -.6); scene.add(warm);
 
-// настоящий клип с камеры (3840 × 2560, ужат для сайта); пока он грузится — нарисованный закат
+// настоящий клип с камеры (ужат для сайта); пока он грузится — нарисованный закат
 const vid = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, preload: "auto",
   src: mobile ? "open-gate-sm.mp4" : "open-gate.mp4" });
 vid.setAttribute("playsinline", "");
