@@ -3,254 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZV-E1 Gate — open gate 3:2 на Sony ZV-E1 с телефона</title>
-<meta name="description" content="Android-приложение ставит на Sony ZV-E1 open gate 3840×2560 (3:2, вся высота матрицы) по USB-кабелю, без компьютера. Только в оперативную память: вынул аккумулятор — камера заводская.">
-<meta property="og:title" content="ZV-E1 Gate — open gate 3:2 с телефона">
-<meta property="og:description" content="3840×2560 на ZV-E1 по USB с Android, без компьютера. Только оперативная память камеры.">
+<title>ZV-E1 Gate — снимай всю матрицу Sony ZV-E1</title>
+<meta name="description" content="Приложение для Android включает на Sony ZV-E1 запись open gate 3:2 (3840×2560): на 18% больше кадра. С телефона, без компьютера.">
+<meta property="og:title" content="ZV-E1 Gate — снимай всю матрицу">
+<meta property="og:description" content="Open gate 3:2 на Sony ZV-E1 с телефона: на 18% больше кадра, без компьютера.">
 <meta name="theme-color" content="#0C0D0F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Цвета приложения: графит и янтарь. */
 :root {
-  --bg: #0C0D0F; --surface: #15171A; --raised: #1D2024; --line: #2A2E34;
+  --bg: #0C0D0F; --surface: #15171A; --raised: #1D2024; --line: #25292F;
   --text: #EDEEF0; --muted: #8D939B; --faint: #5A6068;
   --amber: #FFB443; --on-amber: #1B1204; --green: #4CD38A; --red: #FF6A5C;
   --sans: "Inter", "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--amber); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 6px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; }
-p { margin: 0; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 8px; }
+h1, h2, p { margin: 0; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
 
-/* ---- шапка ---- */
-.hero { padding: 72px 0 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
-.tag { display: inline-flex; gap: 8px; align-items: center; font: 500 13px var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; }
-.tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 700; margin: 22px 0 18px; }
+/* ---- верх ---- */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
+nav b { font-weight: 700; letter-spacing: -.01em; }
+nav b span { color: var(--amber); }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--text); }
+
+.hero { text-align: center; padding: 48px 0 0; position: relative; }
+.hero::before { content: ""; position: absolute; left: 50%; top: 260px; width: min(900px, 100%); height: 600px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255,180,67,.13), transparent); pointer-events: none; z-index: -1; }
+.eyebrow { display: inline-block; font: 500 13px var(--mono); color: var(--amber); background: rgba(255,180,67,.1); border-radius: 99px; padding: 6px 14px; }
+h1 { font-size: clamp(42px, 7.5vw, 80px); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 20px 0 18px; }
 h1 em { font-style: normal; color: var(--amber); }
-.lead { font-size: 19px; color: var(--muted); max-width: 34em; }
-.lead b { color: var(--text); font-weight: 500; }
-.cta { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 32px; }
-.btn { display: inline-flex; align-items: center; gap: 12px; background: var(--amber); color: var(--on-amber); text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 18px; transition: transform .15s ease, box-shadow .2s ease; box-shadow: 0 8px 30px rgba(255,180,67,.18); }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(255,180,67,.28); }
-.btn:active { transform: scale(.98); }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 30em; margin: 0 auto; }
+.lead b { color: var(--text); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; background: var(--amber); color: var(--on-amber); text-decoration: none;
+  font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 99px; box-shadow: 0 10px 40px rgba(255,180,67,.25);
+  transition: transform .2s var(--ease), box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 48px rgba(255,180,67,.35); }
+.btn:active { transform: scale(.97); }
 .btn svg { width: 20px; height: 20px; }
-.meta { font-size: 14px; color: var(--faint); line-height: 1.5; }
-.meta a { color: var(--muted); }
+.meta { margin-top: 14px; font-size: 14px; color: var(--faint); }
 
-/* ---- телефон с экраном приложения ---- */
-.phone { justify-self: center; width: 300px; aspect-ratio: 9 / 18.5; background: var(--bg); border: 1px solid var(--line); border-radius: 42px; padding: 26px 18px; box-shadow: 0 0 0 8px var(--surface), 0 40px 80px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 6px; position: relative; }
-.phone::before { content: ""; position: absolute; top: 10px; left: 50%; width: 70px; height: 6px; margin-left: -35px; background: var(--surface); border-radius: 9px; }
-.ph-title { font-size: 21px; font-weight: 600; margin-top: 6px; }
-.ph-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-.ph-progress { height: 4px; background: var(--raised); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
-.ph-progress i { display: block; height: 100%; width: 0; background: var(--amber); border-radius: 4px; animation: fill 9s ease-in-out infinite; }
-@keyframes fill { 0% { width: 0 } 80%, 100% { width: 100% } }
-.step { display: flex; gap: 10px; align-items: center; padding: 6px 4px; }
-.dot { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font: 500 10px var(--mono); color: var(--faint); animation: dot 9s infinite; animation-delay: var(--d); }
-.step b { display: block; font-size: 12px; font-weight: 500; color: var(--muted); animation: txt 9s infinite; animation-delay: var(--d); }
-.step small { display: block; font-size: 10px; color: var(--faint); }
-@keyframes dot {
-  0% { border-color: var(--line); background: transparent; color: var(--faint); }
-  4% { border-color: var(--amber); background: transparent; color: var(--amber); }
-  10%, 88% { border-color: var(--green); background: var(--green); color: var(--bg); }
-  92%, 100% { border-color: var(--line); background: transparent; color: var(--faint); }
-}
-@keyframes txt { 0%, 3% { color: var(--muted); } 4%, 88% { color: var(--text); } 92%, 100% { color: var(--muted); } }
-.ph-btn { margin-top: auto; background: var(--amber); color: var(--on-amber); border-radius: 14px; text-align: center; font-size: 13px; font-weight: 600; padding: 13px; }
-
-/* ---- секции ---- */
-section { padding: 56px 0; border-top: 1px solid var(--line); }
-h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; margin-bottom: 12px; }
-.sub { color: var(--muted); max-width: 40em; margin-bottom: 32px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
-.card .n { font: 500 13px var(--mono); color: var(--amber); }
-.card h3 { font-size: 18px; font-weight: 600; margin: 10px 0 8px; }
-.card p { color: var(--muted); font-size: 15px; }
-
-.checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.checks li { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-.checks li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%231B1204' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
-.checks b { font-weight: 600; }
-.checks span { display: block; color: var(--muted); font-size: 14px; }
-
-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-th, td { text-align: left; padding: 15px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
-tr:last-child td { border-bottom: 0; }
-th { font-size: 13px; font-weight: 500; color: var(--faint); background: var(--raised); }
-td:first-child { font: 500 14px var(--mono); white-space: nowrap; }
-td:last-child { color: var(--muted); font-size: 15px; }
-.ok, .no, .opt { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 10px; margin-right: 8px; }
-.ok { background: rgba(76,211,138,.14); color: var(--green); }
-.opt { background: rgba(255,180,67,.14); color: var(--amber); }
-.no { background: rgba(255,106,92,.14); color: var(--red); }
-.note { margin-top: 18px; color: var(--muted); font-size: 15px; }
-.note b { color: var(--text); font-weight: 500; }
-
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.warn { border-color: rgba(255,106,92,.35); }
-.warn h3 { color: var(--red); }
-
-/* ---- зачем: матрица 3:2, обычное 4K берёт из неё полосу 16:9 ---- */
-.demo { max-width: 920px; }
-.sensor { position: relative; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+/* ---- матрица: обычное 4K ↔ open gate ---- */
+.demo { margin: 56px auto 0; max-width: 900px; }
+.sensor { position: relative; aspect-ratio: 3 / 2; border-radius: 22px; overflow: hidden; background: #000; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line), 0 40px 100px rgba(0,0,0,.55); }
 .sensor > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.mask { position: absolute; left: 0; right: 0; height: 7.8125%; display: flex; align-items: center; justify-content: center; gap: 10px;
-  font: 500 clamp(10px, 1.4vw, 13px) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(237,238,240,.75);
-  background: repeating-linear-gradient(135deg, rgba(12,13,15,.86) 0 9px, rgba(12,13,15,.66) 9px 18px);
-  transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-.mask.top { top: 0; border-bottom: 1px dashed rgba(255,106,92,.6); }
-.mask.bot { bottom: 0; border-top: 1px dashed rgba(255,106,92,.6); }
-.mask i { font-style: normal; color: var(--red); }
-.frame { position: absolute; left: 3px; right: 3px; top: 7.8125%; bottom: 7.8125%; border: 2px solid var(--amber); border-radius: 6px;
-  transition: top .9s cubic-bezier(.2,.8,.2,1), bottom .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-.chip { position: absolute; font: 500 clamp(10px, 1.5vw, 13px) var(--mono); padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
-.frame .chip { left: 10px; bottom: 10px; background: var(--amber); color: var(--on-amber); }
-.chip.label { left: 12px; top: 12px; background: rgba(12,13,15,.72); color: var(--muted); opacity: 0; transition: opacity .4s; }
-.chip.plus { right: 12px; top: 12px; background: var(--green); color: #06170e; opacity: 0; transform: scale(.85); transition: opacity .4s .5s, transform .4s .5s cubic-bezier(.2,1.4,.4,1); }
+.mask { position: absolute; left: 0; right: 0; height: 7.8125%; display: flex; align-items: center; justify-content: center;
+  font: 500 clamp(9px, 1.3vw, 12px) var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(237,238,240,.7);
+  background: rgba(12,13,15,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform 1s var(--ease); }
+.mask.top { top: 0; } .mask.bot { bottom: 0; }
+.frame { position: absolute; left: 0; right: 0; top: 7.8125%; bottom: 7.8125%; border: 2px solid var(--amber); border-radius: 4px;
+  transition: top 1s var(--ease), bottom 1s var(--ease), border-radius 1s; pointer-events: none; }
+.res { position: absolute; left: 12px; bottom: 12px; font: 500 clamp(10px, 1.5vw, 13px) var(--mono); padding: 5px 10px; border-radius: 8px;
+  background: var(--amber); color: var(--on-amber); white-space: nowrap; }
+.plus { position: absolute; right: 14px; top: 14px; font-weight: 700; font-size: clamp(12px, 1.8vw, 16px); padding: 6px 12px; border-radius: 99px;
+  background: var(--green); color: #06170e; opacity: 0; transform: scale(.7); transition: opacity .3s, transform .3s; }
 .sensor.gate .mask.top { transform: translateY(-101%); }
 .sensor.gate .mask.bot { transform: translateY(101%); }
-.sensor.gate .frame { top: 3px; bottom: 3px; }
-.sensor.gate .chip.plus { opacity: 1; transform: none; }
-.sensor:not(.gate) .chip.label { opacity: 1; transition-delay: .5s; }
+.sensor.gate .frame { top: 0; bottom: 0; border-radius: 22px; }
+.sensor.gate .plus { opacity: 1; transform: none; transition: opacity .3s .55s, transform .45s .55s cubic-bezier(.2, 1.5, .4, 1); }
 
-.switch { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-top: 18px; }
-.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
-.seg button { font: 500 15px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; transition: background .2s, color .2s; }
+.toggle { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 22px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px; }
+.seg button { font: 600 15px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 99px; padding: 10px 20px; cursor: pointer;
+  transition: background .25s, color .25s; }
 .seg button:hover { color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); }
-.seg button:active { transform: scale(.97); }
-.say { color: var(--muted); font-size: 15px; max-width: 34em; min-height: 3.2em; }
-.say b { color: var(--text); font-weight: 500; }
+.say { color: var(--muted); font-size: 15px; min-height: 1.6em; }
+.say b { color: var(--text); font-weight: 600; }
 
-.crops { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; }
-.crop { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-.cv { height: 230px; display: flex; align-items: center; justify-content: center; }
-.win { width: min(100%, calc(230px * var(--ar))); aspect-ratio: var(--ar); border-radius: 10px; overflow: hidden; border: 2px solid var(--amber); }
+/* ---- секции ---- */
+section { padding: 88px 0 0; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-align: center; margin-bottom: 32px; }
+
+.crops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.crop { margin: 0; background: var(--surface); border-radius: 22px; padding: 22px 16px 20px; text-align: center; }
+.cv { height: 190px; display: flex; align-items: center; justify-content: center; }
+.win { width: min(100%, calc(190px * var(--ar))); aspect-ratio: var(--ar); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 2px var(--amber); }
 .win svg { width: 100%; height: 100%; display: block; }
-.crop b { display: block; font-weight: 600; }
-.crop span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
-.crop span em { font-style: normal; color: var(--green); }
+.crop b { display: block; font-weight: 700; margin-top: 18px; }
+.crop small { display: block; color: var(--muted); font-size: 14px; }
+.crop em { display: block; font-style: normal; font-weight: 600; color: var(--green); font-size: 14px; margin-top: 6px; }
 
-footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--faint); font-size: 14px; }
-footer p + p { margin-top: 8px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { background: var(--surface); border-radius: 22px; padding: 24px; counter-increment: s; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 16px;
+  background: rgba(255,180,67,.12); color: var(--amber); font: 600 15px var(--mono); }
+.steps small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 6px; }
+.undo { text-align: center; color: var(--muted); margin-top: 22px; font-size: 15px; }
+.undo b { color: var(--text); font-weight: 600; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card { background: var(--surface); border-radius: 22px; padding: 26px 26px 22px; }
+.card h3 { margin: 0 0 14px; font-size: 13px; font-weight: 500; font-family: var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
+.card ul { list-style: none; padding: 0; margin: 0; }
+.card li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 500; }
+.card li:first-child { border-top: 0; }
+.card li small { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: auto; text-align: right; }
+.card li::before { flex: none; width: 18px; font-weight: 700; text-align: center; }
+.y::before { content: "✓"; color: var(--green); }
+.n::before { content: "✕"; color: var(--red); }
+.d::before { content: "•"; color: var(--amber); }
+.card .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+.final { text-align: center; padding: 96px 0 0; }
+.final h2 { margin-bottom: 0; }
+
+footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--faint); font-size: 13px; line-height: 1.6; text-align: center; }
 footer a { color: var(--muted); }
 
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 48px; }
-  .two, .checks { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .wrap { padding: 0 18px; }
-  td:first-child { white-space: normal; }
-  th, td { padding: 13px 14px; }
-  .crops { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .crop { padding: 10px; border-radius: 14px; gap: 10px; }
-  .cv { height: 150px; }
-  .win { width: min(100%, calc(150px * var(--ar))); border-radius: 6px; }
-  .crop span { display: none; }
-  .crop b { font-size: 12px; line-height: 1.3; }
-  .crop::after { content: attr(data-short); margin-top: -6px; font-size: 12px; font-weight: 600; color: var(--green); }
+@media (max-width: 760px) {
+  .hero { padding-top: 28px; }
+  .demo { margin-top: 40px; }
+  .sensor, .sensor.gate .frame { border-radius: 14px; }
+  .steps, .two { grid-template-columns: 1fr; }
+  .steps li { display: flex; gap: 16px; align-items: flex-start; padding: 18px; font-size: 16px; }
+  .steps li::before { flex: none; margin: 0; }
+  section { padding-top: 64px; }
+  .crops { gap: 8px; }
+  .crop { padding: 14px 8px; border-radius: 16px; }
+  .cv { height: 130px; }
+  .win { width: min(100%, calc(130px * var(--ar))); border-radius: 6px; }
+  .crop b { font-size: 13px; margin-top: 12px; }
+  .crop small { font-size: 12px; }
+  .crop em { font-size: 12px; }
+  .card li { flex-wrap: wrap; }
+  .card li small { margin-left: 30px; text-align: left; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ph-progress i, .dot, .step b { animation: none; }
-  .ph-progress i { width: 100%; }
-  .dot { border-color: var(--green); background: var(--green); color: var(--bg); }
-  .step b { color: var(--text); }
-  .btn { transition: none; }
-  .mask, .frame, .chip { transition: none !important; }
+  .mask, .frame, .plus, .btn, .seg button { transition: none !important; }
 }
 </style>
 </head>
 <body>
-<main class="wrap">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1222"/><stop offset=".35" stop-color="#1f2647"/><stop offset=".62" stop-color="#5b3f6e"/>
+      <stop offset=".82" stop-color="#c9636a"/><stop offset=".95" stop-color="#f6a25e"/><stop offset="1" stop-color="#ffcf86"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e98f5c"/><stop offset=".35" stop-color="#5a3655"/><stop offset="1" stop-color="#140f1d"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd88a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moonglow"><stop offset="0" stop-color="#f4ead2" stop-opacity=".35"/><stop offset="1" stop-color="#f4ead2" stop-opacity="0"/></radialGradient>
+    <symbol id="scene" viewBox="0 0 1500 1000">
+      <rect width="1500" height="660" fill="url(#sky)"/>
+      <g fill="#f4ead2"><circle cx="420" cy="30" r="2.2"/><circle cx="540" cy="110" r="1.6"/><circle cx="780" cy="24" r="2"/><circle cx="1010" cy="70" r="1.7"/><circle cx="1180" cy="20" r="2.3"/><circle cx="1320" cy="96" r="1.5"/><circle cx="1440" cy="40" r="2"/><circle cx="880" cy="150" r="1.4"/><circle cx="360" cy="170" r="1.3"/></g>
+      <circle cx="250" cy="60" r="90" fill="url(#moonglow)"/><circle cx="250" cy="60" r="30" fill="#f4ead2"/>
+      <g fill="none" stroke="#0b0d18" stroke-width="3.5" stroke-linecap="round"><path d="M600 58q10-10 20 0q10-10 20 0"/><path d="M660 36q8-8 16 0q8-8 16 0"/><path d="M712 66q7-7 14 0q7-7 14 0"/></g>
+      <circle cx="930" cy="635" r="230" fill="url(#glow)"/><circle cx="930" cy="640" r="80" fill="#ffd88a"/>
+      <path d="M0 560L120 500L230 540L360 450L470 520L600 470L720 540L820 500L960 560L1080 480L1200 530L1330 470L1500 540V660H0Z" fill="#6a4a7a" opacity=".85"/>
+      <path d="M0 600L140 560L260 610L380 570L520 630L700 590L840 645L1020 645L1160 585L1300 620L1500 575V662H0Z" fill="#2c2342"/>
+      <rect y="660" width="1500" height="340" fill="url(#lake)"/>
+      <g fill="#ffd88a"><rect x="880" y="668" width="100" height="5" rx="2.5" opacity=".8"/><rect x="900" y="690" width="60" height="4" rx="2" opacity=".6"/><rect x="890" y="712" width="80" height="4" rx="2" opacity=".45"/><rect x="912" y="736" width="36" height="3" rx="1.5" opacity=".35"/><rect x="900" y="762" width="60" height="3" rx="1.5" opacity=".25"/></g>
+      <path d="M0 905C250 890 450 925 700 915C880 908 980 930 1060 945H1290C1360 935 1430 925 1500 930V1000H0Z" fill="#0b0a12"/>
+      <g fill="#090810">
+        <path d="M130 25L165 130H148L195 250H170L225 390H195L255 540H220L285 700H-25L40 540H5L65 390H35L90 250H65L112 130H95Z"/><rect x="122" y="690" width="16" height="225"/>
+        <path d="M310 300L335 380H322L355 470H337L375 570H350L395 690H225L270 570H245L283 470H265L298 380H285Z"/><rect x="304" y="680" width="12" height="230"/>
+      </g>
+      <g fill="#07060c">
+        <circle cx="1175" cy="585" r="25"/>
+        <path d="M1148 616Q1175 604 1202 616L1212 762H1138Z"/>
+        <path d="M1150 622L1128 742L1141 745L1162 642Z"/><path d="M1200 622L1222 742L1209 745L1188 642Z"/>
+        <path d="M1140 755L1149 950H1168L1173 772H1177L1182 950H1201L1210 755Z"/>
+      </g>
+      <g stroke="#0b0a12" stroke-width="4" stroke-linecap="round"><path d="M60 1000l-8-40M70 1000l6-46M84 1000l-2-32"/><path d="M520 1000l-6-36M532 1000l8-44M545 1000l-4-28"/><path d="M1380 1000l-7-38M1392 1000l5-42M1404 1000l9-30"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <nav><b>ZV-E1 <span>Gate</span></b><a href="https://github.com/i30mb1/zve1-gate">GitHub</a></nav>
 
   <header class="hero">
-    <div>
-      <span class="tag"><i></i>ZV-E1 · прошивка 2.02 · NTSC</span>
-      <h1>Open gate <em>3:2</em><br>с телефона</h1>
-      <p class="lead">Приложение для Android ставит на Sony ZV-E1 запись <b>3840×2560</b> на всю высоту матрицы. Нужен только USB-кабель, компьютер не нужен. Мод живёт в оперативной памяти камеры: <b>вынул аккумулятор, и камера снова заводская</b>.</p>
-      <div class="cta">
-        <a class="btn" id="dl" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-          Скачать APK
-        </a>
-        <p class="meta"><span id="ver">Последняя версия</span> · Android 12+ с USB-OTG<br><a href="https://github.com/i30mb1/zve1-gate/releases">Все версии</a> · <a href="https://github.com/i30mb1/zve1-gate">исходный код</a></p>
-      </div>
-    </div>
+    <span class="eyebrow">для Sony ZV-E1</span>
+    <h1>Снимай <em>всю</em> матрицу</h1>
+    <p class="lead">Обычное 4K обрезает кадр сверху и снизу. Приложение включает запись <b>open gate 3:2</b>: на 18% больше картинки. С телефона, без компьютера.</p>
+    <a class="btn" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      Скачать для Android
+    </a>
+    <p class="meta"><span class="ver">Бесплатно</span> · Android 12+</p>
 
-    <div class="phone" aria-hidden="true">
-      <div class="ph-title">Open gate</div>
-      <div class="ph-sub">ZV-E1 · прошивка 2.02 · 3840×2560</div>
-      <div class="ph-progress"><i></i></div>
-      <div class="step" style="--d:0s"><span class="dot">1</span><span><b>Проверка памяти</b><small>камера чистая, прошивка 2.02</small></span></div>
-      <div class="step" style="--d:.9s"><span class="dot">2</span><span><b>Буфер кадра</b><small>место под полный кадр матрицы</small></span></div>
-      <div class="step" style="--d:1.8s"><span class="dot">3</span><span><b>Матрица во всю высоту</b><small>чтение кадра 3:2</small></span></div>
-      <div class="step" style="--d:2.7s"><span class="dot">4</span><span><b>Размер кадра</b><small>3840×2560 на выходе</small></span></div>
-      <div class="step" style="--d:3.6s"><span class="dot">5</span><span><b>Заголовки файла</b><small>редакторы видят 3:2 сразу</small></span></div>
-      <div class="step" style="--d:4.5s"><span class="dot">6</span><span><b>XAVC S-I 4K</b><small>All-Intra тоже в 3:2</small></span></div>
-      <div class="step" style="--d:5.4s"><span class="dot">7</span><span><b>Экран 3:2</b><small>кадр на весь экран камеры</small></span></div>
-      <div class="step" style="--d:6.3s"><span class="dot">8</span><span><b>Кнопка C2</b><small>превью 3:2 → 2:1 → 2.25:1 → 2.4:1</small></span></div>
-      <div class="ph-btn">Поставить open gate</div>
-    </div>
-  </header>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0d1222"/><stop offset=".35" stop-color="#1f2647"/><stop offset=".62" stop-color="#5b3f6e"/>
-        <stop offset=".82" stop-color="#c9636a"/><stop offset=".95" stop-color="#f6a25e"/><stop offset="1" stop-color="#ffcf86"/>
-      </linearGradient>
-      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e98f5c"/><stop offset=".35" stop-color="#5a3655"/><stop offset="1" stop-color="#140f1d"/>
-      </linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ffd88a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="moonglow"><stop offset="0" stop-color="#f4ead2" stop-opacity=".35"/><stop offset="1" stop-color="#f4ead2" stop-opacity="0"/></radialGradient>
-      <symbol id="scene" viewBox="0 0 1500 1000">
-        <rect width="1500" height="660" fill="url(#sky)"/>
-        <g fill="#f4ead2"><circle cx="420" cy="30" r="2.2"/><circle cx="540" cy="110" r="1.6"/><circle cx="780" cy="24" r="2"/><circle cx="1010" cy="70" r="1.7"/><circle cx="1180" cy="20" r="2.3"/><circle cx="1320" cy="96" r="1.5"/><circle cx="1440" cy="40" r="2"/><circle cx="880" cy="150" r="1.4"/><circle cx="360" cy="170" r="1.3"/></g>
-        <circle cx="250" cy="60" r="90" fill="url(#moonglow)"/><circle cx="250" cy="60" r="30" fill="#f4ead2"/>
-        <g fill="none" stroke="#0b0d18" stroke-width="3.5" stroke-linecap="round"><path d="M600 58q10-10 20 0q10-10 20 0"/><path d="M660 36q8-8 16 0q8-8 16 0"/><path d="M712 66q7-7 14 0q7-7 14 0"/></g>
-        <circle cx="930" cy="635" r="230" fill="url(#glow)"/><circle cx="930" cy="640" r="80" fill="#ffd88a"/>
-        <path d="M0 560L120 500L230 540L360 450L470 520L600 470L720 540L820 500L960 560L1080 480L1200 530L1330 470L1500 540V660H0Z" fill="#6a4a7a" opacity=".85"/>
-        <path d="M0 600L140 560L260 610L380 570L520 630L700 590L840 645L1020 645L1160 585L1300 620L1500 575V662H0Z" fill="#2c2342"/>
-        <rect y="660" width="1500" height="340" fill="url(#lake)"/>
-        <g fill="#ffd88a"><rect x="880" y="668" width="100" height="5" rx="2.5" opacity=".8"/><rect x="900" y="690" width="60" height="4" rx="2" opacity=".6"/><rect x="890" y="712" width="80" height="4" rx="2" opacity=".45"/><rect x="912" y="736" width="36" height="3" rx="1.5" opacity=".35"/><rect x="900" y="762" width="60" height="3" rx="1.5" opacity=".25"/></g>
-        <path d="M0 905C250 890 450 925 700 915C880 908 980 930 1060 945H1290C1360 935 1430 925 1500 930V1000H0Z" fill="#0b0a12"/>
-        <g fill="#090810">
-          <path d="M130 25L165 130H148L195 250H170L225 390H195L255 540H220L285 700H-25L40 540H5L65 390H35L90 250H65L112 130H95Z"/><rect x="122" y="690" width="16" height="225"/>
-          <path d="M310 300L335 380H322L355 470H337L375 570H350L395 690H225L270 570H245L283 470H265L298 380H285Z"/><rect x="304" y="680" width="12" height="230"/>
-        </g>
-        <g fill="#07060c">
-          <circle cx="1175" cy="585" r="25"/>
-          <path d="M1148 616Q1175 604 1202 616L1212 762H1138Z"/>
-          <path d="M1150 622L1128 742L1141 745L1162 642Z"/><path d="M1200 622L1222 742L1209 745L1188 642Z"/>
-          <path d="M1140 755L1149 950H1168L1173 772H1177L1182 950H1201L1210 755Z"/>
-        </g>
-        <g stroke="#0b0a12" stroke-width="4" stroke-linecap="round"><path d="M60 1000l-8-40M70 1000l6-46M84 1000l-2-32"/><path d="M520 1000l-6-36M532 1000l8-44M545 1000l-4-28"/><path d="M1380 1000l-7-38M1392 1000l5-42M1404 1000l9-30"/></g>
-      </symbol>
-    </defs>
-  </svg>
-
-  <section id="why">
-    <h2>Зачем это</h2>
-    <p class="sub">Матрица ZV-E1 видит кадр 3:2, а записывает из него только полосу 16:9. Мод заставляет камеру писать всю высоту.</p>
     <div class="demo">
       <div class="sensor" id="sensor" role="img" aria-label="Кадр с матрицы ZV-E1: обычное 4K обрезает верх и низ, open gate пишет всю высоту">
         <svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene" width="1500" height="1000"/></svg>
-        <div class="mask top"><i>✕</i> обрезано</div>
-        <div class="mask bot"><i>✕</i> обрезано</div>
-        <div class="frame"><span class="chip" id="res">3840 × 2160 · 16:9</span></div>
-        <span class="chip plus">+18% кадра</span>
+        <div class="mask top">обрезано</div>
+        <div class="mask bot">обрезано</div>
+        <div class="frame"><span class="res" id="res">3840 × 2160 · 16:9</span></div>
+        <span class="plus">+18% кадра</span>
       </div>
-      <div class="switch">
+      <div class="toggle">
         <div class="seg" role="group" aria-label="Режим записи">
           <button type="button" data-m="stock" aria-pressed="true">Обычное 4K</button>
           <button type="button" data-m="gate" aria-pressed="false">Open gate</button>
@@ -258,119 +210,114 @@ footer a { color: var(--muted); }
         <p class="say" id="say" aria-live="polite"></p>
       </div>
     </div>
+  </header>
 
+  <section>
+    <h2>Один кадр — под любой формат</h2>
     <div class="crops">
-      <figure class="crop" data-short="+40% пикселей">
+      <figure class="crop">
         <div class="cv"><div class="win" style="--ar: 562 / 1000"><svg viewBox="869 0 562 1000"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>9:16 · Reels, Shorts, TikTok</b><span>1440×2560 вместо 1215×2160 из обычного 4K: <em>на 40% больше пикселей</em></span></figcaption>
+        <figcaption><b>9:16</b><small>Reels, Shorts, TikTok</small><em>+40% пикселей</em></figcaption>
       </figure>
-      <figure class="crop" data-short="+40% пикселей">
+      <figure class="crop">
         <div class="cv"><div class="win" style="--ar: 800 / 1000"><svg viewBox="700 0 800 1000"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>4:5 · лента Instagram</b><span>2048×2560 вместо 1728×2160: <em>на 40% больше пикселей</em></span></figcaption>
+        <figcaption><b>4:5</b><small>лента Instagram</small><em>+40% пикселей</em></figcaption>
       </figure>
-      <figure class="crop" data-short="+400 px запаса">
+      <figure class="crop">
         <div class="cv"><div class="win" style="--ar: 1500 / 844"><svg viewBox="0 0 1500 844"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>16:9 · YouTube</b><span>Тот же 3840×2160, но <em>400 px запаса</em> по высоте: кадр двигается вверх и вниз уже на монтаже</span></figcaption>
+        <figcaption><b>16:9</b><small>YouTube</small><em>кадр можно сдвигать</em></figcaption>
       </figure>
     </div>
   </section>
 
-  <section id="how">
-    <h2>Как это работает</h2>
-    <p class="sub">Камера уходит в сервисный режим по USB, приложение входит в неё и правит несколько мест в оперативной памяти. Прошивка и настройки камеры остаются как были.</p>
-    <div class="grid">
-      <div class="card"><span class="n">01</span><h3>Подготовить камеру</h3><p>Вынуть аккумулятор на 10 секунд, вставить обратно, включить в режиме фото. В видео не заходить. USB-режим: Mass Storage.</p></div>
-      <div class="card"><span class="n">02</span><h3>Подключить кабель</h3><p>USB-C к телефону, на запрос Android ответить «Всегда». Камера сама переключится в сервисный режим. Android спросит ещё раз, снова «Всегда».</p></div>
-      <div class="card"><span class="n">03</span><h3>Поставить</h3><p>Нажать «Поставить open gate». Шаги идут один за другим, на экране видно, какой сейчас. Если что-то пойдёт не так, приложение скажет причину.</p></div>
-      <div class="card"><span class="n">04</span><h3>Снимать</h3><p>Отключить кабель, перейти в видео кнопкой Still/Movie/S&amp;Q, проверить формат и частоту кадров. Кнопка C2 переключает превью кадрирования.</p></div>
-    </div>
+  <section>
+    <h2>Три шага</h2>
+    <ol class="steps">
+      <li><div>Вынь аккумулятор на 10 секунд<small>Вставь обратно и включи камеру в режиме фото</small></div></li>
+      <li><div>Подключи камеру к телефону<small>Кабелем USB-C. В камере USB-режим Mass Storage</small></div></li>
+      <li><div>Нажми «Поставить»<small>Дождись галочек и снимай</small></div></li>
+    </ol>
+    <p class="undo">Вернуть всё как было — <b>снова вынуть аккумулятор</b>. Прошивка не меняется.</p>
   </section>
 
-  <section id="need">
-    <h2>Что нужно</h2>
-    <p class="sub">Приложение работает только с этой камерой и этой прошивкой. С любой другой оно остановится на проверке и ничего не запишет.</p>
-    <ul class="checks">
-      <li><div><b>Sony ZV-E1, прошивка 2.02</b><span>Номер версии есть в меню настроек камеры</span></div></li>
-      <li><div><b>Камера в системе NTSC</b><span>4K 24p в меню. PAL-камеры (4K 25p) не поддерживаются</span></div></li>
-      <li><div><b>Android 12 или новее с USB-OTG</b><span>Кабель USB-C — USB-C, тот, что передаёт данные</span></div></li>
-      <li><div><b>Заряженный аккумулятор</b><span>Во время установки не снимать и не листать фото</span></div></li>
-    </ul>
-  </section>
-
-  <section id="modes">
-    <h2>Какие режимы снимать</h2>
-    <p class="sub">Пока мод стоит, камера пишет open gate только в 4K 24p. Остальные режимы с ним не проверены или не работают.</p>
-    <table>
-      <thead><tr><th>Формат</th><th>С модом</th></tr></thead>
-      <tbody>
-        <tr><td>XAVC HS 4K 24p</td><td><span class="ok">работает</span>3840×2560, HEVC 10-bit. Проверено на камере</td></tr>
-        <tr><td>XAVC S 4K 24p</td><td><span class="ok">работает</span>3840×2560, H.264</td></tr>
-        <tr><td>XAVC S-I 4K 24p</td><td><span class="opt">с переключателем</span>Включить «XAVC S-I 4K тоже в 3:2» в приложении. Около 230 Мбит/с, камера просит карту V90</td></tr>
-        <tr><td>50p / 60p</td><td><span class="no">нельзя</span>Картинка ломается, при старте записи камера перезагружается</td></tr>
-        <tr><td>HD, S&amp;Q, APS-C / S35, Proxy</td><td><span class="no">выключить</span>С модом не работают или подвешивают камеру</td></tr>
-      </tbody>
-    </table>
-    <p class="note"><b>Перед каждым REC загляни в меню:</b> после установки камера может открыть видео с другим форматом или частотой кадров.</p>
-  </section>
-
-  <section id="safe">
-    <h2>Безопасность</h2>
-    <p class="sub">Мод не трогает прошивку и ничего не пишет во флеш-память камеры.</p>
+  <section>
     <div class="two">
-      <div class="card"><h3>Как вернуть всё назад</h3><p>Вынуть аккумулятор на 10 секунд. Выключателя питания мало: после него часть мода остаётся, и обычное 4K выходит с чёрными полосами. Чтобы снова снимать open gate, вынуть аккумулятор и поставить мод заново, из режима фото.</p></div>
-      <div class="card warn"><h3>На свой риск</h3><p>Это неофициальная модификация, и гарантий нет. Если камера зависла или перезагрузилась, вынь аккумулятор. Если что-то пошло не так, открой журнал в приложении и скопируй его.</p></div>
+      <div class="card">
+        <h3>Что нужно</h3>
+        <ul>
+          <li class="d">Sony ZV-E1 <small>прошивка 2.02</small></li>
+          <li class="d">Камера NTSC <small>с 4K 24p; PAL не подходит</small></li>
+          <li class="d">Android 12+ <small>и кабель USB-C</small></li>
+          <li class="d">Заряженный аккумулятор</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Как снимать</h3>
+        <ul>
+          <li class="y">XAVC HS 4K <small>24p</small></li>
+          <li class="y">XAVC S 4K <small>24p</small></li>
+          <li class="y">XAVC S-I 4K <small>24p, включи «S-I» в приложении</small></li>
+          <li class="n">50p и 60p <small>камера зависает</small></li>
+        </ul>
+        <p class="note">Перед записью загляни в меню: формат и 24p.</p>
+      </div>
     </div>
   </section>
 
-</main>
+  <section class="final">
+    <h2>Попробуй open gate</h2>
+    <a class="btn" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      Скачать APK
+    </a>
+    <p class="meta"><span class="ver">Бесплатно</span> · <a href="https://github.com/i30mb1/zve1-gate/releases">все версии</a></p>
+  </section>
+</div>
+
 <footer>
   <div class="wrap">
-    <p>Внутри приложения без изменений работает набор <a href="https://github.com/ArcaneLantern/zve1-open-gate-test">ArcaneLantern/zve1-open-gate-test</a>: все шаги, проверки и исследование камеры сделаны там. Приложение заменяет компьютер телефоном.</p>
-    <p>Лицензия GPL-3.0. Исходники приложения: <a href="https://github.com/i30mb1/zve1-gate">github.com/i30mb1/zve1-gate</a>, исходники набора приложены к каждому релизу.</p>
-    <p>Sony и ZV-E1 — товарные знаки Sony Group Corporation. Проект с Sony не связан.</p>
+    Неофициальная модификация, используй на свой риск. Работает на наборе <a href="https://github.com/ArcaneLantern/zve1-open-gate-test">ArcaneLantern/zve1-open-gate-test</a>.<br>
+    Код открыт, GPL-3.0: <a href="https://github.com/i30mb1/zve1-gate">github.com/i30mb1/zve1-gate</a>. Sony и ZV-E1 — товарные знаки Sony Group Corporation, проект с Sony не связан.
   </div>
 </footer>
+
 <script>
-// Версия и размер последнего релиза. Если GitHub не ответил, остаётся «Последняя версия».
+// Версия и размер последнего релиза; без ответа GitHub остаётся «Бесплатно».
 fetch("https://api.github.com/repos/i30mb1/zve1-gate/releases/latest")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(rel => {
     const apk = rel.assets.find(a => a.name === "zve1-gate.apk");
-    const mb = apk ? " · " + Math.round(apk.size / 1048576) + " МБ" : "";
-    const date = new Date(rel.published_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-    document.getElementById("ver").textContent = "Версия " + rel.tag_name.replace(/^v/, "") + mb + " · " + date;
+    const text = "Версия " + rel.tag_name.replace(/^v/, "") + (apk ? " · " + Math.round(apk.size / 1048576) + " МБ" : "");
+    document.querySelectorAll(".ver").forEach(e => e.textContent = text);
   })
   .catch(() => {});
 
-// Обычное 4K ↔ open gate: само переключается, пока блок на экране; нажатие на кнопку или на кадр берёт управление.
+// Обычное 4K ↔ open gate: переключается само, пока кадр на экране; кнопка или нажатие на кадр берут управление.
 (() => {
   const sensor = document.getElementById("sensor"), res = document.getElementById("res"), say = document.getElementById("say");
   const btns = document.querySelectorAll(".seg button");
   const S = {
-    stock: { res: "3840 × 2160 · 16:9", say: "<b>Обычное 4K — это полоса 16:9.</b> Верх и низ матрицы камера выбрасывает: макушка дерева, луна и ноги в кадр не попали." },
-    gate: { res: "3840 × 2560 · 3:2", say: "<b>Open gate — вся высота матрицы.</b> Файл 3840×2560, на 18% больше кадра. Под нужный формат кадрируешь уже на монтаже." },
+    stock: ["3840 × 2160 · 16:9", "<b>Обычное 4K:</b> верх и низ кадра теряются"],
+    gate: ["3840 × 2560 · 3:2", "<b>Open gate:</b> вся высота матрицы"],
   };
   const set = m => {
     sensor.classList.toggle("gate", m === "gate");
     btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-    res.textContent = S[m].res;
-    say.innerHTML = S[m].say;
+    [res.textContent, say.innerHTML] = S[m];
   };
   const flip = () => set(sensor.classList.contains("gate") ? "stock" : "gate");
-  let timer = null, manual = false, seen = false;
-  const stop = () => { clearInterval(timer); timer = null; };
+  let timer = null, manual = false;
+  const stop = () => { clearTimeout(timer); clearInterval(timer); timer = null; };
   const take = () => { manual = true; stop(); };
   btns.forEach(b => b.addEventListener("click", () => { take(); set(b.dataset.m); }));
-  sensor.style.cursor = "pointer";
   sensor.addEventListener("click", () => { take(); flip(); });
   set("stock");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return stop();
     if (manual || timer) return;
-    if (!seen) { seen = true; setTimeout(() => { if (!manual) flip(); }, 900); }
-    timer = setInterval(flip, 3400);
-  }, { threshold: .5 }).observe(sensor);
+    timer = setTimeout(() => { flip(); timer = setInterval(flip, 3000); }, 1200);
+  }, { threshold: .4 }).observe(sensor);
 })();
 </script>
 </body>
