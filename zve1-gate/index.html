@@ -12,6 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 <style>
 :root {
   --bg: #0C0D0F; --surface: #15171A; --raised: #1D2024; --line: #25292F;
@@ -21,79 +28,69 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 8px; }
-h1, h2, p { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
 
-/* ---- верх ---- */
-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
-nav b { font-weight: 700; letter-spacing: -.01em; }
-nav b span { color: var(--amber); }
-nav a { color: var(--muted); text-decoration: none; }
-nav a:hover { color: var(--text); }
-
-.hero { text-align: center; padding: 48px 0 0; position: relative; }
-.hero::before { content: ""; position: absolute; left: 50%; top: 260px; width: min(900px, 100%); height: 600px; transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(255,180,67,.13), transparent); pointer-events: none; z-index: -1; }
-.appicon { display: block; margin: 0 auto 22px; width: 88px; height: 88px; border-radius: 22%; box-shadow: 0 0 0 1px #30353C, 0 14px 36px rgba(255,180,67,.16); }
-.eyebrow { display: inline-block; font: 500 13px var(--mono); color: var(--amber); background: rgba(255,180,67,.1); border-radius: 99px; padding: 6px 14px; }
-h1 { font-size: clamp(42px, 7.5vw, 80px); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 20px 0 18px; }
-h1 em { font-style: normal; color: var(--amber); }
-.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 30em; margin: 0 auto; }
-.lead b { color: var(--text); font-weight: 600; }
-.btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; background: var(--amber); color: var(--on-amber); text-decoration: none;
-  font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 99px; box-shadow: 0 10px 40px rgba(255,180,67,.25);
+.btn { display: inline-flex; align-items: center; gap: 12px; background: var(--amber); color: var(--on-amber); text-decoration: none;
+  font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 99px; box-shadow: 0 10px 40px rgba(255,180,67,.28);
   transition: transform .2s var(--ease), box-shadow .2s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 48px rgba(255,180,67,.35); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 48px rgba(255,180,67,.4); }
 .btn:active { transform: scale(.97); }
 .btn svg { width: 20px; height: 20px; }
 .meta { margin-top: 14px; font-size: 14px; color: var(--faint); }
+.meta a { color: var(--muted); }
 
-/* ---- матрица: обычное 4K ↔ open gate ---- */
-.demo { margin: 56px auto 0; max-width: 900px; }
-.sensor { position: relative; aspect-ratio: 3 / 2; border-radius: 22px; overflow: hidden; background: #000; cursor: pointer;
-  box-shadow: 0 0 0 1px var(--line), 0 40px 100px rgba(0,0,0,.55); }
-.sensor > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.mask { position: absolute; left: 0; right: 0; height: 7.8125%; display: flex; align-items: center; justify-content: center;
-  font: 500 clamp(9px, 1.3vw, 12px) var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(237,238,240,.7);
-  background: rgba(12,13,15,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform 1s var(--ease); }
-.mask.top { top: 0; } .mask.bot { bottom: 0; }
-.frame { position: absolute; left: 0; right: 0; top: 7.8125%; bottom: 7.8125%; border: 2px solid var(--amber); border-radius: 4px;
-  transition: top 1s var(--ease), bottom 1s var(--ease), border-radius 1s; pointer-events: none; }
-.res { position: absolute; left: 12px; bottom: 12px; font: 500 clamp(10px, 1.5vw, 13px) var(--mono); padding: 5px 10px; border-radius: 8px;
-  background: var(--amber); color: var(--on-amber); white-space: nowrap; }
-.plus { position: absolute; right: 14px; top: 14px; font-weight: 700; font-size: clamp(12px, 1.8vw, 16px); padding: 6px 12px; border-radius: 99px;
-  background: var(--green); color: #06170e; opacity: 0; transform: scale(.7); transition: opacity .3s, transform .3s; }
-.sensor.gate .mask.top { transform: translateY(-101%); }
-.sensor.gate .mask.bot { transform: translateY(101%); }
-.sensor.gate .frame { top: 0; bottom: 0; border-radius: 22px; }
-.sensor.gate .plus { opacity: 1; transform: none; transition: opacity .3s .55s, transform .45s .55s cubic-bezier(.2, 1.5, .4, 1); }
+/* ---- история: матрица в 3D, прокрутка ведёт её от обычного 4K к open gate ---- */
+.story { position: relative; height: 560svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.ready #gl { opacity: 1; }
 
-.toggle { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 22px; }
-.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px; }
-.seg button { font: 600 15px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 99px; padding: 10px 20px; cursor: pointer;
-  transition: background .25s, color .25s; }
-.seg button:hover { color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); }
-.say { color: var(--muted); font-size: 15px; min-height: 1.6em; }
-.say b { color: var(--text); font-weight: 600; }
+nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto; padding: 22px 28px; font-size: 15px; }
+nav b { font-weight: 700; } nav b span { color: var(--amber); }
+nav a { color: var(--muted); text-decoration: none; } nav a:hover { color: var(--text); }
 
-/* ---- секции ---- */
-section { padding: 88px 0 0; }
-h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-align: center; margin-bottom: 32px; }
+.layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.layer a, .layer button { pointer-events: auto; }
+.hero, .cap { position: absolute; left: 28px; top: 50%; width: min(460px, 44%); transform: translateY(-50%); }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero p.lead { margin: 20px 0 30px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 26em; }
+.hero p.lead b { color: var(--text); font-weight: 600; }
+.scroll { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.scroll i { width: 1px; height: 36px; background: linear-gradient(var(--amber), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-.crops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.crop { margin: 0; background: var(--surface); border-radius: 22px; padding: 22px 16px 20px; text-align: center; }
-.cv { height: 190px; display: flex; align-items: center; justify-content: center; }
-.win { width: min(100%, calc(190px * var(--ar))); aspect-ratio: var(--ar); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 2px var(--amber); }
-.win svg { width: 100%; height: 100%; display: block; }
-.crop b { display: block; font-weight: 700; margin-top: 18px; }
-.crop small { display: block; color: var(--muted); font-size: 14px; }
-.crop em { display: block; font-style: normal; font-weight: 600; color: var(--green); font-size: 14px; margin-top: 6px; }
+.cap { opacity: 0; will-change: opacity, transform; }
+.cap .k { font: 500 13px var(--mono); color: var(--amber); letter-spacing: .1em; text-transform: uppercase; }
+.cap h2 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; margin: 12px 0 14px; }
+.cap p { font-size: clamp(16px, 1.5vw, 18px); color: var(--muted); max-width: 24em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { font: 500 14px var(--mono); padding: 7px 12px; border-radius: 10px; background: var(--raised); color: var(--text); }
+.chip.a { background: var(--amber); color: var(--on-amber); }
+.chip.g { background: var(--green); color: #06170e; font-family: var(--sans); font-weight: 700; }
+.chip.r { background: rgba(255,106,92,.16); color: var(--red); }
 
+.rail { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+.rail i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
+.rail i.on { background: var(--amber); transform: scale(1.4); }
+
+/* без WebGL: плоская картинка, рамка ведётся той же прокруткой */
+.flat { display: none; position: absolute; right: 6%; top: 50%; width: 46%; aspect-ratio: 3 / 2; transform: translateY(-50%); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 40px 100px rgba(0,0,0,.6); }
+.no3d .flat { display: block; }
+.flat img { width: 100%; height: 100%; display: block; opacity: calc(.25 + .75 * var(--img, 0)); }
+.flat::before, .flat::after { content: ""; position: absolute; left: 0; right: 0; height: calc(7.8125% * (1 - var(--gate, 0))); background: rgba(12,13,15,.85); }
+.flat::before { top: 0; } .flat::after { bottom: 0; }
+
+/* ---- дальше обычная страница ---- */
+section { padding: 96px 0 0; }
+.sh { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-align: center; margin-bottom: 32px; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
 .steps li { background: var(--surface); border-radius: 22px; padding: 24px; counter-increment: s; font-size: 17px; font-weight: 500; line-height: 1.4; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 16px;
@@ -101,140 +98,77 @@ h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.03em
 .steps small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 6px; }
 .undo { text-align: center; color: var(--muted); margin-top: 22px; font-size: 15px; }
 .undo b { color: var(--text); font-weight: 600; }
-
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .card { background: var(--surface); border-radius: 22px; padding: 26px 26px 22px; }
-.card h3 { margin: 0 0 14px; font-size: 13px; font-weight: 500; font-family: var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
+.card h3 { margin: 0 0 14px; font: 500 13px var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
 .card ul { list-style: none; padding: 0; margin: 0; }
 .card li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 500; }
 .card li:first-child { border-top: 0; }
 .card li small { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: auto; text-align: right; }
 .card li::before { flex: none; width: 18px; font-weight: 700; text-align: center; }
-.y::before { content: "✓"; color: var(--green); }
-.n::before { content: "✕"; color: var(--red); }
-.d::before { content: "•"; color: var(--amber); }
+.y::before { content: "✓"; color: var(--green); } .n::before { content: "✕"; color: var(--red); } .d::before { content: "•"; color: var(--amber); }
 .card .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
-
-.final { text-align: center; padding: 96px 0 0; }
-.final h2 { margin-bottom: 0; }
-
-footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--faint); font-size: 13px; line-height: 1.6; text-align: center; }
+.final { text-align: center; padding-top: 110px; }
+.final img { width: 84px; height: 84px; border-radius: 22%; box-shadow: 0 0 0 1px #30353C, 0 14px 36px rgba(255,180,67,.16); }
+.final h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -.035em; margin: 22px 0 28px; }
+footer { margin-top: 110px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--faint); font-size: 13px; line-height: 1.6; text-align: center; }
 footer a { color: var(--muted); }
 
-@media (max-width: 760px) {
-  .hero { padding-top: 28px; }
-  .demo { margin-top: 40px; }
-  .sensor, .sensor.gate .frame { border-radius: 14px; }
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .hero, .cap { left: 22px; right: 22px; width: auto; top: auto; bottom: 7svh; transform: none; }
+  .hero { bottom: 10svh; }
+  .hero p.lead { margin: 14px 0 22px; }
+  .layer { padding: 0 22px; }
+  .rail, .scroll { display: none; }
+  .flat { left: 22px; right: 22px; width: auto; top: 18svh; transform: none; }
+  nav { padding: 18px 22px; }
   .steps, .two { grid-template-columns: 1fr; }
   .steps li { display: flex; gap: 16px; align-items: flex-start; padding: 18px; font-size: 16px; }
   .steps li::before { flex: none; margin: 0; }
-  section { padding-top: 64px; }
-  .crops { gap: 8px; }
-  .crop { padding: 14px 8px; border-radius: 16px; }
-  .cv { height: 130px; }
-  .win { width: min(100%, calc(130px * var(--ar))); border-radius: 6px; }
-  .crop b { font-size: 13px; margin-top: 12px; }
-  .crop small { font-size: 12px; }
-  .crop em { font-size: 12px; }
+  section { padding-top: 72px; }
   .card li { flex-wrap: wrap; }
   .card li small { margin-left: 30px; text-align: left; flex-basis: 100%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mask, .frame, .plus, .btn, .seg button { transition: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .scroll i { animation: none; } #gl { transition: none; } }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d1222"/><stop offset=".35" stop-color="#1f2647"/><stop offset=".62" stop-color="#5b3f6e"/>
-      <stop offset=".82" stop-color="#c9636a"/><stop offset=".95" stop-color="#f6a25e"/><stop offset="1" stop-color="#ffcf86"/>
-    </linearGradient>
-    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e98f5c"/><stop offset=".35" stop-color="#5a3655"/><stop offset="1" stop-color="#140f1d"/>
-    </linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#ffd88a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="moonglow"><stop offset="0" stop-color="#f4ead2" stop-opacity=".35"/><stop offset="1" stop-color="#f4ead2" stop-opacity="0"/></radialGradient>
-    <symbol id="scene" viewBox="0 0 1500 1000">
-      <rect width="1500" height="660" fill="url(#sky)"/>
-      <g fill="#f4ead2"><circle cx="420" cy="30" r="2.2"/><circle cx="540" cy="110" r="1.6"/><circle cx="780" cy="24" r="2"/><circle cx="1010" cy="70" r="1.7"/><circle cx="1180" cy="20" r="2.3"/><circle cx="1320" cy="96" r="1.5"/><circle cx="1440" cy="40" r="2"/><circle cx="880" cy="150" r="1.4"/><circle cx="360" cy="170" r="1.3"/></g>
-      <circle cx="250" cy="60" r="90" fill="url(#moonglow)"/><circle cx="250" cy="60" r="30" fill="#f4ead2"/>
-      <g fill="none" stroke="#0b0d18" stroke-width="3.5" stroke-linecap="round"><path d="M600 58q10-10 20 0q10-10 20 0"/><path d="M660 36q8-8 16 0q8-8 16 0"/><path d="M712 66q7-7 14 0q7-7 14 0"/></g>
-      <circle cx="930" cy="635" r="230" fill="url(#glow)"/><circle cx="930" cy="640" r="80" fill="#ffd88a"/>
-      <path d="M0 560L120 500L230 540L360 450L470 520L600 470L720 540L820 500L960 560L1080 480L1200 530L1330 470L1500 540V660H0Z" fill="#6a4a7a" opacity=".85"/>
-      <path d="M0 600L140 560L260 610L380 570L520 630L700 590L840 645L1020 645L1160 585L1300 620L1500 575V662H0Z" fill="#2c2342"/>
-      <rect y="660" width="1500" height="340" fill="url(#lake)"/>
-      <g fill="#ffd88a"><rect x="880" y="668" width="100" height="5" rx="2.5" opacity=".8"/><rect x="900" y="690" width="60" height="4" rx="2" opacity=".6"/><rect x="890" y="712" width="80" height="4" rx="2" opacity=".45"/><rect x="912" y="736" width="36" height="3" rx="1.5" opacity=".35"/><rect x="900" y="762" width="60" height="3" rx="1.5" opacity=".25"/></g>
-      <path d="M0 905C250 890 450 925 700 915C880 908 980 930 1060 945H1290C1360 935 1430 925 1500 930V1000H0Z" fill="#0b0a12"/>
-      <g fill="#090810">
-        <path d="M130 25L165 130H148L195 250H170L225 390H195L255 540H220L285 700H-25L40 540H5L65 390H35L90 250H65L112 130H95Z"/><rect x="122" y="690" width="16" height="225"/>
-        <path d="M310 300L335 380H322L355 470H337L375 570H350L395 690H225L270 570H245L283 470H265L298 380H285Z"/><rect x="304" y="680" width="12" height="230"/>
-      </g>
-      <g fill="#07060c">
-        <circle cx="1175" cy="585" r="25"/>
-        <path d="M1148 616Q1175 604 1202 616L1212 762H1138Z"/>
-        <path d="M1150 622L1128 742L1141 745L1162 642Z"/><path d="M1200 622L1222 742L1209 745L1188 642Z"/>
-        <path d="M1140 755L1149 950H1168L1173 772H1177L1182 950H1201L1210 755Z"/>
-      </g>
-      <g stroke="#0b0a12" stroke-width="4" stroke-linecap="round"><path d="M60 1000l-8-40M70 1000l6-46M84 1000l-2-32"/><path d="M520 1000l-6-36M532 1000l8-44M545 1000l-4-28"/><path d="M1380 1000l-7-38M1392 1000l5-42M1404 1000l9-30"/></g>
-    </symbol>
-  </defs>
-</svg>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="flat" aria-hidden="true"><img src="scene.svg" alt=""></div>
+    <nav><b>ZV-E1 <span>Gate</span></b><a href="https://github.com/i30mb1/zve1-gate">GitHub</a></nav>
 
-<div class="wrap">
-  <nav><b>ZV-E1 <span>Gate</span></b><a href="https://github.com/i30mb1/zve1-gate">GitHub</a></nav>
+    <div class="layer">
+      <header class="hero" id="hero">
+        <h1>Снимай <em>всю</em> матрицу</h1>
+        <p class="lead">Приложение для Android включает на <b>Sony ZV-E1</b> запись open gate 3:2. На 18% больше кадра — с телефона, без компьютера.</p>
+        <a class="btn" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          Скачать для Android
+        </a>
+        <p class="meta"><span class="ver">Бесплатно</span> · Android 12+</p>
+      </header>
 
-  <header class="hero">
-    <img class="appicon" src="icon.svg" alt="Иконка ZV-E1 Gate" width="88" height="88">
-    <span class="eyebrow">для Sony ZV-E1</span>
-    <h1>Снимай <em>всю</em> матрицу</h1>
-    <p class="lead">Обычное 4K обрезает кадр сверху и снизу. Приложение включает запись <b>open gate 3:2</b>: на 18% больше картинки. С телефона, без компьютера.</p>
-    <a class="btn" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-      Скачать для Android
-    </a>
-    <p class="meta"><span class="ver">Бесплатно</span> · Android 12+</p>
+      <div class="cap"><span class="k">01 · матрица</span><h2>Камера видит кадр 3:2</h2><p>Матрица ZV-E1 почти квадратная: 36 × 24 мм.</p></div>
+      <div class="cap"><span class="k">02 · обычное 4K</span><h2>А пишет только полосу 16:9</h2><p>Верх и низ матрицы просто выбрасываются.</p>
+        <div class="chips"><span class="chip">3840 × 2160</span><span class="chip r">−16% высоты</span></div></div>
+      <div class="cap"><span class="k">03 · open gate</span><h2>Мод открывает всю высоту</h2><p>Файл 3840 × 2560, кадр 3:2 — как у плёнки.</p>
+        <div class="chips"><span class="chip a" id="rows">3840 × 2560</span><span class="chip g">+18% кадра</span></div></div>
+      <div class="cap"><span class="k">04 · кадр</span><h2>Всё, что видела камера</h2><p>Небо, макушки деревьев, земля под ногами — в файле.</p></div>
+      <div class="cap"><span class="k">05 · вертикаль</span><h2>Reels и Shorts без потерь</h2><p>Вертикаль 9:16 из open gate — 1440 × 2560.</p>
+        <div class="chips"><span class="chip g">+40% пикселей</span><span class="chip">чем из обычного 4K</span></div></div>
 
-    <div class="demo">
-      <div class="sensor" id="sensor" role="img" aria-label="Кадр с матрицы ZV-E1: обычное 4K обрезает верх и низ, open gate пишет всю высоту">
-        <svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene" width="1500" height="1000"/></svg>
-        <div class="mask top">обрезано</div>
-        <div class="mask bot">обрезано</div>
-        <div class="frame"><span class="res" id="res">3840 × 2160 · 16:9</span></div>
-        <span class="plus">+18% кадра</span>
-      </div>
-      <div class="toggle">
-        <div class="seg" role="group" aria-label="Режим записи">
-          <button type="button" data-m="stock" aria-pressed="true">Обычное 4K</button>
-          <button type="button" data-m="gate" aria-pressed="false">Open gate</button>
-        </div>
-        <p class="say" id="say" aria-live="polite"></p>
-      </div>
+      <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="scroll" id="hint" aria-hidden="true">листай<i></i></div>
     </div>
-  </header>
+  </div>
+</div>
 
+<main class="wrap">
   <section>
-    <h2>Один кадр — под любой формат</h2>
-    <div class="crops">
-      <figure class="crop">
-        <div class="cv"><div class="win" style="--ar: 562 / 1000"><svg viewBox="869 0 562 1000"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>9:16</b><small>Reels, Shorts, TikTok</small><em>+40% пикселей</em></figcaption>
-      </figure>
-      <figure class="crop">
-        <div class="cv"><div class="win" style="--ar: 800 / 1000"><svg viewBox="700 0 800 1000"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>4:5</b><small>лента Instagram</small><em>+40% пикселей</em></figcaption>
-      </figure>
-      <figure class="crop">
-        <div class="cv"><div class="win" style="--ar: 1500 / 844"><svg viewBox="0 0 1500 844"><use href="#scene" width="1500" height="1000"/></svg></div></div>
-        <figcaption><b>16:9</b><small>YouTube</small><em>кадр можно сдвигать</em></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section>
-    <h2>Три шага</h2>
+    <h2 class="sh">Три шага</h2>
     <ol class="steps">
       <li><div>Вынь аккумулятор на 10 секунд<small>Вставь обратно и включи камеру в режиме фото</small></div></li>
       <li><div>Подключи камеру к телефону<small>Кабелем USB-C. В камере USB-режим Mass Storage</small></div></li>
@@ -268,6 +202,7 @@ footer a { color: var(--muted); }
   </section>
 
   <section class="final">
+    <img src="icon.svg" alt="Иконка ZV-E1 Gate" width="84" height="84">
     <h2>Попробуй open gate</h2>
     <a class="btn" href="https://github.com/i30mb1/zve1-gate/releases/latest/download/zve1-gate.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
@@ -275,7 +210,7 @@ footer a { color: var(--muted); }
     </a>
     <p class="meta"><span class="ver">Бесплатно</span> · <a href="https://github.com/i30mb1/zve1-gate/releases">все версии</a></p>
   </section>
-</div>
+</main>
 
 <footer>
   <div class="wrap">
@@ -295,33 +230,260 @@ fetch("https://api.github.com/repos/i30mb1/zve1-gate/releases/latest")
   })
   .catch(() => {});
 
-// Обычное 4K ↔ open gate: переключается само, пока кадр на экране; кнопка или нажатие на кадр берут управление.
+// Прокрутка истории → p от 0 до 1. Подписи, точки и (без WebGL) плоская картинка — отсюда; 3D читает window.storyP.
 (() => {
-  const sensor = document.getElementById("sensor"), res = document.getElementById("res"), say = document.getElementById("say");
-  const btns = document.querySelectorAll(".seg button");
-  const S = {
-    stock: ["3840 × 2160 · 16:9", "<b>Обычное 4K:</b> верх и низ кадра теряются"],
-    gate: ["3840 × 2560 · 3:2", "<b>Open gate:</b> вся высота матрицы"],
+  const story = document.getElementById("story"), stage = document.getElementById("stage");
+  const hero = document.getElementById("hero"), hint = document.getElementById("hint");
+  const caps = [...document.querySelectorAll(".cap")], dots = [...document.querySelectorAll(".rail i")];
+  const narrow = matchMedia("(max-width: 820px), (max-aspect-ratio: 1/1)");
+  const C = [[.07, .25], [.28, .45], [.48, .64], [.67, .82], [.85, 1.01]];   // где видна каждая подпись
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t * t * (3 - 2 * t);
+  window.storyP = 0;
+  window.storyPhases = p => ({
+    tilt: 1 - ease(seg(p, 0, .22)), lit: ease(seg(p, .18, .24)), img: seg(p, .2, .34), gate: ease(seg(p, .47, .58)),
+    zoom: ease(seg(p, .66, .8)), crop: ease(seg(p, .85, .93)),
+  });
+  const update = () => {
+    const r = story.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    window.storyP = p;
+    const h = 1 - seg(p, .015, .06);
+    hero.style.opacity = h; hero.style.visibility = h > 0 ? "visible" : "hidden";
+    hint.style.opacity = 1 - seg(p, 0, .03);
+    caps.forEach((c, i) => {
+      const [a, b] = C[i], f = .035;
+      const o = Math.min(seg(p, a, a + f), 1 - seg(p, b - f, b));
+      c.style.opacity = o;
+      c.style.transform = (narrow.matches ? "" : "translateY(-50%) ") + `translateY(${(1 - o) * (p < (a + b) / 2 ? 24 : -24)}px)`;
+      c.style.visibility = o > 0 ? "visible" : "hidden";
+      dots[i].classList.toggle("on", p >= a && p < b);
+    });
+    const ph = window.storyPhases(p);
+    stage.style.setProperty("--gate", ph.gate);
+    stage.style.setProperty("--img", ph.img);
   };
-  const set = m => {
-    sensor.classList.toggle("gate", m === "gate");
-    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-    [res.textContent, say.innerHTML] = S[m];
-  };
-  const flip = () => set(sensor.classList.contains("gate") ? "stock" : "gate");
-  let timer = null, manual = false;
-  const stop = () => { clearTimeout(timer); clearInterval(timer); timer = null; };
-  const take = () => { manual = true; stop(); };
-  btns.forEach(b => b.addEventListener("click", () => { take(); set(b.dataset.m); }));
-  sensor.addEventListener("click", () => { take(); flip(); });
-  set("stock");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return stop();
-    if (manual || timer) return;
-    timer = setTimeout(() => { flip(); timer = setInterval(flip, 3000); }, 1200);
-  }, { threshold: .4 }).observe(sensor);
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
 })();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const canvas = document.getElementById("gl"), stage = document.getElementById("stage");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+} catch (e) { document.body.classList.add("no3d"); throw e; }
+const mobile = matchMedia("(max-width: 820px)").matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.75 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.85;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0d0f);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.28;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+// ---- матрица: подложка, кремний (шейдер), стекло, золотые контакты ----
+const chip = new THREE.Group(); scene.add(chip);
+const W = 3.0, H = 2.0;                                // кремний 3:2
+
+const substrate = new THREE.Mesh(
+  new THREE.BoxGeometry(3.9, 2.9, 0.16),
+  new THREE.MeshPhysicalMaterial({ color: 0x1b1d22, roughness: .38, metalness: .25, clearcoat: 1, clearcoatRoughness: .25 }));
+substrate.position.z = -0.08; chip.add(substrate);
+
+const gold = new THREE.MeshStandardMaterial({ color: 0xb8893c, metalness: 1, roughness: .38 });
+const padGeo = new THREE.BoxGeometry(0.055, 0.17, 0.012);
+const pads = new THREE.InstancedMesh(padGeo, gold, 2 * 44 + 2 * 30);
+{ const m = new THREE.Matrix4(); let k = 0;
+  for (let i = 0; i < 44; i++) for (const y of [1.28, -1.28]) { m.makeTranslation(-1.72 + i * 0.08, y, 0.006); pads.setMatrixAt(k++, m); }
+  const r = new THREE.Matrix4().makeRotationZ(Math.PI / 2);
+  for (let i = 0; i < 30; i++) for (const x of [1.78, -1.78]) { m.makeTranslation(x, -1.06 + i * 0.073, 0.006).multiply(r); pads.setMatrixAt(k++, m); }
+}
+chip.add(pads);
+
+// рамка вокруг кремния
+const rim = new THREE.MeshStandardMaterial({ color: 0x6b5328, metalness: 1, roughness: .35 });
+for (const [w, h, x, y] of [[W + .12, .06, 0, H / 2 + .03], [W + .12, .06, 0, -H / 2 - .03], [.06, H, W / 2 + .03, 0], [.06, H, -W / 2 - .03, 0]]) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, .03), rim); b.position.set(x, y, .015); chip.add(b);
+}
+
+const dieMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 }, uLit: { value: 0 }, uGate: { value: 0 }, uImg: { value: 0 }, uCrop: { value: 0 },
+    uTex: { value: new THREE.Texture() }, uGrid: { value: new THREE.Vector2(180, 120) },
+  },
+  vertexShader: `
+    varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main() {
+      vUv = uv;
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vN = normalize(mat3(modelMatrix) * normal);
+      vV = normalize(cameraPosition - wp.xyz);
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }`,
+  fragmentShader: `
+    uniform float uTime, uLit, uGate, uImg, uCrop; uniform sampler2D uTex; uniform vec2 uGrid;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main() {
+      vec2 uv = vUv;
+      vec2 g = uv * uGrid; vec2 c = fract(g) - 0.5; vec2 id = floor(g);
+      float fw = fwidth(g.x);
+      float lens = mix(smoothstep(0.5, 0.12, length(c)), 0.55, smoothstep(0.25, 0.6, fw));   // микролинзы; вдали — ровно, без муара
+      float px = mod(id.x, 2.0), py = mod(id.y, 2.0);
+      vec3 bayer = mix(mix(vec3(1.0, .22, .18), vec3(.28, 1.0, .42), px), mix(vec3(.28, 1.0, .42), vec3(.25, .42, 1.0), px), py);
+      float fres = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 1.6);
+      vec3 iri = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, .33, .67) + fres * 1.8 + uv.x * .45 + uv.y * .25 + uTime * .015));
+      vec3 base = vec3(.012, .013, .018) + iri * (.035 + .3 * fres) * (.55 + .45 * lens) + bayer * .012 * lens;
+
+      float h = mix(0.421875, 0.5, uGate);              // половина высоты кадра: 16:9 → 3:2
+      float dy = abs(uv.y - 0.5);
+      float inside = smoothstep(h + .002, h - .002, dy);
+
+      float edge = uImg * 1.25 - 0.12;                  // линия сканирования, слева направо
+      float rev = 1.0 - smoothstep(edge - .03, edge, uv.x);
+      vec3 img = texture2D(uTex, uv).rgb * (.82 + .3 * lens);
+      vec3 litc = mix(base, img * 1.12, rev);
+      float scan = exp(-pow((uv.x - edge) * 70.0, 2.0)) * step(.001, uImg) * step(uImg, .999);
+
+      vec3 col = mix(base, litc, inside * uLit);
+      col += vec3(1.0, .78, .45) * scan * 3.0 * uLit;
+      float cut = (1.0 - inside) * uLit;                            // то, что обычное 4K выбрасывает: видно еле-еле
+      float stripes = step(.55, fract((uv.x * 1.5 + uv.y) * 34.0));
+      col = mix(col, img * rev * .16 + base * .5 + vec3(.75, .08, .06) * stripes * .2, cut);
+
+      float d = min(min(uv.x, 1.0 - uv.x), h - dy);                 // рамка кадра
+      float border = (1.0 - smoothstep(.002, .0055, d)) * step(0.0, h - dy);
+      col += vec3(1.0, .6, .16) * border * 4.0 * uLit;
+
+      // вертикаль 9:16 вокруг человека
+      float x0 = .579, x1 = .954;
+      float inC = step(x0, uv.x) * step(uv.x, x1);
+      col *= 1.0 - .75 * uCrop * (1.0 - inC);
+      float cb = min(abs(uv.x - x0), abs(uv.x - x1));
+      col += vec3(1.0) * (1.0 - smoothstep(.0015, .004, cb)) * uCrop * 2.2;
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const die = new THREE.Mesh(new THREE.PlaneGeometry(W, H), dieMat);
+die.position.z = 0.012; chip.add(die);
+
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(W + .5, H + .5),
+  new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, metalness: 0, transparent: true, opacity: .025, clearcoat: 1, envMapIntensity: 1.0 }));
+glass.position.z = 0.11; chip.add(glass);
+
+// сияние за матрицей и пылинки в свете
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uA: { value: .25 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform float uA; varying vec2 vUv; void main(){ float d = length((vUv - .5) * vec2(1.45, 1.0)); gl_FragColor = vec4(vec3(1.0, .62, .2) * uA * smoothstep(.5, 0.0, d), 1.0); }`,
+}));
+halo.position.z = -2.5; scene.add(halo);
+
+const dustTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const N = mobile ? 220 : 420, dp = new Float32Array(N * 3), seed = new Float32Array(N);
+for (let i = 0; i < N; i++) { dp[i * 3] = (Math.random() - .5) * 9; dp[i * 3 + 1] = (Math.random() - .5) * 6; dp[i * 3 + 2] = Math.random() * 3.2 - .4; seed[i] = Math.random() * 6.28; }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: .035, map: dustTex, color: 0xffd9a0, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(dust);
+
+const key = new THREE.DirectionalLight(0xfff1dc, .9); key.position.set(-3, 4, 5); scene.add(key);
+const warm = new THREE.PointLight(0xffa640, 5, 10, 2); warm.position.set(3.4, 2.4, -.6); scene.add(warm);
+
+// картинка для кремния: тот же закат, что в плоской версии
+new THREE.TextureLoader().load("scene.svg", t => {
+  const c = document.createElement("canvas"); c.width = 2400; c.height = 1600;
+  c.getContext("2d").drawImage(t.image, 0, 0, c.width, c.height);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  dieMat.uniforms.uTex.value = tex;
+});
+
+// ---- свет и постобработка ----
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .4, .5, .92);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---- размер: на широком экране матрица справа от текста, на узком — сверху ----
+let wide = true, fitD = 6, offX = 0, offY = 0;
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight, a = w / h;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  bloom.resolution.set(w / 2, h / 2);
+  camera.aspect = a; camera.updateProjectionMatrix();
+  wide = a > 1 && w > 820;
+  // ширина матрицы в пикселях: справа от колонки текста (layer до 1200 px) или почти во всю ширину на узком
+  const col = Math.min(w, 1200);
+  const px = wide ? Math.min(col * .54, h * 1.0) : Math.min(w * .84, h * .6);
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  fitD = 3.9 * h / px / (2 * t);
+  const visH = 2 * fitD * t, unit = visH / h;            // мировых единиц на пиксель
+  offX = wide ? col * .27 * unit : 0; offY = wide ? 0 : h * .17 * unit;
+}
+addEventListener("resize", resize); resize();
+
+// ---- движение ----
+const mouse = new THREE.Vector2(), look = new THREE.Vector2();
+addEventListener("pointermove", e => { mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sp = window.storyP, visible = true, t0 = performance.now();
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!visible || document.hidden) return;
+  const t = (now - t0) / 1000;
+  sp = lerp(sp, window.storyP, reduce ? 1 : .085);
+  const ph = window.storyPhases(sp);
+  look.lerp(mouse, .05);
+
+  dieMat.uniforms.uTime.value = t;
+  dieMat.uniforms.uLit.value = ph.lit;
+  dieMat.uniforms.uGate.value = ph.gate;
+  dieMat.uniforms.uImg.value = ph.img;
+  dieMat.uniforms.uCrop.value = ph.crop;
+  halo.material.uniforms.uA.value = .05 + .04 * ph.lit + .05 * Math.sin(Math.PI * ph.gate);
+  bloom.strength = .32 + .55 * Math.sin(Math.PI * ph.gate) + .12 * ph.lit;   // вспышка, когда кадр раскрывается
+
+  const float = reduce ? 0 : Math.sin(t * .8) * .04;
+  chip.rotation.x = lerp(0, -.62, ph.tilt) + look.y * .12 + float * .5;
+  chip.rotation.y = lerp(0, .55, ph.tilt) + look.x * .18;
+  chip.rotation.z = lerp(0, .1, ph.tilt);
+  chip.position.set(offX, offY + float, 0);
+
+  const d = fitD * lerp(1, wide ? 1.12 : 1.3, ph.tilt) * lerp(1, .88, ph.zoom * (1 - ph.crop));
+  camera.position.set(look.x * .25, -look.y * .2, d);
+  camera.lookAt(0, 0, 0);
+  halo.position.set(offX, offY, -2.5);
+
+  const pos = dustGeo.attributes.position.array;
+  if (!reduce) for (let i = 0; i < N; i++) { pos[i * 3 + 1] += Math.sin(t * .3 + seed[i]) * .0009 + .0007; if (pos[i * 3 + 1] > 3) pos[i * 3 + 1] = -3; }
+  dustGeo.attributes.position.needsUpdate = true;
+  dust.material.opacity = .25 + .35 * ph.lit;
+
+  composer.render();
+}
+requestAnimationFrame(t => { document.body.classList.add("ready"); frame(t); });
+</script>
+<script>
+// three.js не загрузился (нет сети до CDN, старый браузер): плоская версия.
+setTimeout(() => { if (!document.body.classList.contains("ready")) document.body.classList.add("no3d"); }, 6000);
 </script>
 </body>
 </html>
