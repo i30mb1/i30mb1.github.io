@@ -8,6 +8,7 @@
 <meta property="og:title" content="ZV-E1 Gate — снимай всю матрицу">
 <meta property="og:description" content="Open gate 3:2 на Sony ZV-E1 с телефона: на 18% больше кадра, без компьютера.">
 <meta name="theme-color" content="#0C0D0F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
@@ -37,6 +38,7 @@ nav a:hover { color: var(--text); }
 .hero { text-align: center; padding: 48px 0 0; position: relative; }
 .hero::before { content: ""; position: absolute; left: 50%; top: 260px; width: min(900px, 100%); height: 600px; transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(255,180,67,.13), transparent); pointer-events: none; z-index: -1; }
+.appicon { display: block; margin: 0 auto 22px; width: 88px; height: 88px; border-radius: 22%; box-shadow: 0 0 0 1px #30353C, 0 14px 36px rgba(255,180,67,.16); }
 .eyebrow { display: inline-block; font: 500 13px var(--mono); color: var(--amber); background: rgba(255,180,67,.1); border-radius: 99px; padding: 6px 14px; }
 h1 { font-size: clamp(42px, 7.5vw, 80px); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 20px 0 18px; }
 h1 em { font-style: normal; color: var(--amber); }
@@ -185,6 +187,7 @@ footer a { color: var(--muted); }
   <nav><b>ZV-E1 <span>Gate</span></b><a href="https://github.com/i30mb1/zve1-gate">GitHub</a></nav>
 
   <header class="hero">
+    <img class="appicon" src="icon.svg" alt="Иконка ZV-E1 Gate" width="88" height="88">
     <span class="eyebrow">для Sony ZV-E1</span>
     <h1>Снимай <em>всю</em> матрицу</h1>
     <p class="lead">Обычное 4K обрезает кадр сверху и снизу. Приложение включает запись <b>open gate 3:2</b>: на 18% больше картинки. С телефона, без компьютера.</p>
