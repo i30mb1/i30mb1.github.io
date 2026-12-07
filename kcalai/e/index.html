@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kcal AI · Еда для вас</title>
+<style>
+  body { margin: 0; background: #1c1914; color: #f4efe4; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; text-align: center; }
+  .card { background: #26221b; border-radius: 24px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+  .food { font-size: 21px; font-weight: 600; }
+  .sub { color: #b5ab96; }
+  .sub b { color: #f4efe4; }
+  .macros span { margin-right: 14px; }
+  .p { color: #f09bb6; } .f { color: #f0c077; } .c { color: #93cca0; }
+  ul { margin: 10px 0 0; padding: 0; list-style: none; color: #b5ab96; font-size: 15px; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  p { margin: 0; color: #b5ab96; text-align: center; }
+  .get { display: block; background: #f4efe4; color: #1c1914; border-radius: 999px; padding: 16px 24px; font-weight: 600; text-align: center; text-decoration: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Всё о еде — во фрагменте адреса после #: браузер не отправляет его на сайт, страница читает его сама. -->
+  <h1 id="title">Вам передали еду</h1>
+  <div class="card" id="card" hidden>
+    <div class="food" id="food"></div>
+    <div class="sub" id="portion"></div>
+    <div class="sub macros" id="macros"></div>
+    <ul id="parts" hidden></ul>
+  </div>
+  <p id="hint">Поставьте Kcal AI и откройте эту ссылку ещё раз: еда встанет в дневник, останется нажать «Записать».</p>
+  <a class="get" href="https://play.google.com/store/apps/details?id=n7.kcalai">Установить из Google Play</a>
+</main>
+<script>
+  // Формат — OfferPacket приложения (core/nearby): JSON в base64url. КБЖУ на 100 г, БЖУ в сотых грамма.
+  function read() {
+    const data = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    if (!data) return null;
+    try {
+      const bytes = Uint8Array.from(atob(data + '='.repeat((4 - data.length % 4) % 4)), c => c.charCodeAt(0));
+      const offer = JSON.parse(new TextDecoder().decode(bytes));
+      return offer && offer.v === 1 && typeof offer.food === 'string' && offer.grams > 0 ? offer : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  const grams = (per100, g) => (per100 * g / 10000).toFixed(1).replace('.', ',').replace(/,0$/, '');
+  const offer = read();
+  if (offer) {
+    const from = String(offer.from || '').trim();
+    document.title = 'Kcal AI · ' + offer.food;
+    document.getElementById('title').textContent = from ? from + ' делится едой' : 'Вам передали еду';
+    document.getElementById('food').textContent = offer.food;
+    const kcal = Math.round(offer.kcal100 * offer.grams / 100);
+    const portion = document.getElementById('portion');
+    portion.append(offer.grams + ' г · ');
+    portion.appendChild(document.createElement('b')).textContent = kcal + ' ккал';
+    const macros = document.getElementById('macros');
+    [['p', 'Б', offer.prot100], ['f', 'Ж', offer.fat100], ['c', 'У', offer.carb100]].forEach(([cls, label, value]) => {
+      const span = macros.appendChild(document.createElement('span'));
+      span.className = cls;
+      span.textContent = label + ' ' + grams(value, offer.grams);
+    });
+    if (Array.isArray(offer.parts) && offer.parts.length) {
+      const list = document.getElementById('parts');
+      offer.parts.forEach(part => {
+        const item = list.appendChild(document.createElement('li'));
+        item.appendChild(document.createElement('span')).textContent = part.name;
+        item.appendChild(document.createElement('span')).textContent = part.grams + ' г';
+      });
+      list.hidden = false;
+    }
+    document.getElementById('card').hidden = false;
+  } else {
+    document.getElementById('hint').textContent = 'Ссылка неполная — попросите прислать её ещё раз. Kcal AI — дневник питания, где еду пишут словами.';
+  }
+</script>
+</body>
+</html>
