@@ -76,17 +76,17 @@
 
 ОБРАЗЕЦ ОТВЕТА
 [
- {"text": "забанили в Claude Code", "acc": "забанили", "doubt": false, "srt": "Забанили в Claude Code,", "cue": 1},
- {"text": "так что этот ролик", "acc": null, "doubt": false, "srt": "так что этот ролик", "cue": 1},
- {"text": "сегодня монтировать", "acc": null, "doubt": false, "srt": "сегодня монтировать", "cue": 2},
- {"text": "БУДУ Я", "acc": null, "fmt": "h", "doubt": false, "srt": "буду я.", "cue": 2},
- {"text": "сборка столика", "acc": null, "doubt": true, "srt": "Сборка столика —", "cue": 3},
- {"text": "сестра заказала на ВБ", "acc": "сестра", "doubt": false, "srt": "Сестра заказала на ВБ.", "cue": 3},
- {"text": "нафиг инструкция", "acc": null, "doubt": true, "srt": "Нафиг. Инструкция", "cue": 4},
- {"text": "нам тоже нафиг нужна", "acc": null, "fmt": "r", "doubt": true, "srt": "нам тоже нафиг нужна.", "cue": 4},
- {"text": "делаем действие 1", "acc": null, "doubt": false, "chapter": ["действие 1", "СОБРАТЬ НОЖКИ"], "srt": "Делаем действие 1.", "cue": 5},
- {"text": "значит готово", "acc": "готово", "doubt": false, "srt": "Значит, готово.", "cue": 6},
- {"text": "СТОЛИК ГОТОВ", "acc": null, "fmt": "h", "doubt": false, "srt": "Столик готов.", "cue": 7}
+ {"text": "сырники за 10 минут", "acc": "сырники", "doubt": false, "srt": "Сырники за 10 минут", "cue": 1},
+ {"text": "без единой ложки муки", "acc": null, "doubt": false, "srt": "без единой ложки муки.", "cue": 1},
+ {"text": "берём творог 5%", "acc": null, "doubt": false, "chapter": ["шаг 1", "ТВОРОГ"], "srt": "Берём творог 5%,", "cue": 2},
+ {"text": "одно яйцо и щепотку соли", "acc": null, "doubt": false, "srt": "одно яйцо и щепотку соли.", "cue": 2},
+ {"text": "сахар по вкусу", "acc": null, "fmt": "r", "doubt": false, "srt": "Сахар — по вкусу.", "cue": 3},
+ {"text": "лепим и на сковородку", "acc": null, "doubt": false, "chapter": ["шаг 2", "СКОВОРОДА"], "srt": "Лепим и на сковородку,", "cue": 4},
+ {"text": "по 3 минуты с каждой стороны", "acc": null, "doubt": true, "srt": "по 3 минуты с каждой стороны.", "cue": 4},
+ {"text": "ЧТО?!", "acc": null, "fmt": "s", "doubt": false, "srt": "Что?!", "cue": 5},
+ {"text": "они развалились", "acc": null, "doubt": false, "srt": "Они развалились.", "cue": 5},
+ {"text": "но на вкус", "acc": null, "doubt": false, "srt": "Но на вкус —", "cue": 6},
+ {"text": "ОГОНЬ", "acc": null, "fmt": "h", "doubt": false, "srt": "огонь.", "cue": 6}
 ]
 
 Дальше — расшифровка (transcript.txt):
