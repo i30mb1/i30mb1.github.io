@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JL для DaVinci Resolve — бесплатные паки</title>
-<meta name="description" content="Бесплатные паки для DaVinci Resolve: эффекты аниме-панк, субтитры для вертикальных роликов, переход-тряска.">
+<meta name="description" content="Бесплатные паки для DaVinci Resolve: эффекты аниме-панк, субтитры для вертикальных роликов, переход-тряска, пресеты экспорта.">
 <meta property="og:title" content="JL для DaVinci Resolve">
 <meta property="og:description" content="Аниме-панк, субтитры, тряска — бесплатные паки .drfx.">
 <meta property="og:image" content="https://i30mb1.github.io/davinci/media/subs.jpg">
@@ -26,7 +26,7 @@ h1 span { color: #FFD236; }
 .lede { margin: 12px 0 0; color: var(--dim); font-size: 18px; }
 .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 36px; }
 .pack { min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.pack video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #17171B; }
+.pack video, .pack img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #17171B; }
 .body { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 18px; flex: 1; }
 h2 { font-size: 26px; display: flex; align-items: baseline; gap: 10px; }
 h2 small { font: 600 13px/1 var(--body); text-transform: none; color: var(--bg); background: var(--c); border-radius: 5px; padding: 3px 7px; }
@@ -46,7 +46,7 @@ footer { margin-top: 28px; color: var(--dim); font-size: 13px; }
 @media (max-width: 600px) {
   main { padding-top: 32px; }
   .pack { flex-direction: row; }
-  .pack video { width: 116px; flex: none; align-self: flex-start; }
+  .pack video, .pack img { width: 116px; flex: none; align-self: flex-start; }
   .body { padding: 12px 14px 14px; gap: 4px; }
   h2 { font-size: 21px; flex-wrap: wrap; gap: 4px 8px; }
   .what { font-size: 14px; }
@@ -95,6 +95,16 @@ footer { margin-top: 28px; color: var(--dim); font-size: 13px; }
         <p class="what">Правка в Resolve «до» и «после» глазами TikTok и YouTube: что увидит зритель после сжатия и где картинка разваливается.</p>
         <p class="note">Распакуй, «УСТАНОВИТЬ.bat», потом Workspace → Scripts. Внутри — правила съёмки под площадки.</p>
         <div class="get"><a class="btn" href="CodecXray.zip" download>Скачать · 0,1 МБ</a></div>
+      </div>
+    </article>
+
+    <article class="pack" style="--c:#5CC8FF">
+      <img src="media/export.jpg" alt="Пресеты экспорта: x264 slow CRF 16 и H.265 10 бит" loading="lazy">
+      <div class="body">
+        <h2>Экспорт <small>пресеты</small></h2>
+        <p class="what">Рендер под TikTok, Shorts и Reels: сцена Voukoder Pro (x264 slow, CRF 16) и пресеты Resolve без Voukoder — H.265 10 бит и H.264.</p>
+        <p class="note">Resolve: Deliver → «…» → Import Preset. Сцену Voukoder ставит «Установить сцену Voukoder.cmd».</p>
+        <div class="get"><a class="btn" href="JL-Export-Presets.zip" download>Скачать · 10 КБ</a></div>
       </div>
     </article>
   </section>
