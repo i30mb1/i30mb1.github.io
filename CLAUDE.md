@@ -10,7 +10,8 @@ This is a GitHub Pages static website repository for Eugene Shivagin's personal 
 
 ### Main Components
 
-- **index.html** - Main portfolio page showcasing Android development work, skills, and projects
+- **index.html** - Hub: cards for every landing (davinci, jl-anime-punk, zve1-gate, bondcast, resume) + list of app privacy policies. **When adding a new landing or policy page, add it here too.**
+- **resume/index.html** - Portfolio/resume page (moved from root 14.12.2026; assets stay in root `images/`, `shuvagin.resume.pdf`)
 - **tiktok-app/** - Privacy policy and terms of service for TikTok Video Uploader app
 - **AD2/policy/** - Privacy policy for "About Dota 2" Android app
 - **.well-known/assetlinks.json** - Android App Links configuration for deep linking (package: n7.ad2)
@@ -61,7 +62,7 @@ python -m http.server 8000
 
 - All HTML files are complete standalone documents
 - Policy pages (privacy.html, terms.html) use inline CSS
-- Main index.html uses external stylesheets from css/ directory
+- resume/index.html and the hub index.html use inline CSS
 
 ### Android App Links
 
@@ -88,7 +89,7 @@ Privacy and terms pages are legally significant documents:
 
 ### Modifying Portfolio
 
-Main portfolio content is in `index.html`:
+Main portfolio content is in `resume/index.html`:
 - Personal info: Lines 29-36
 - About section: Lines 61-74
 - Work experience: Lines 141-173
