@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Kcal AI · Еда для вас</title>
+<title>Дорогой дневник · Еда для вас</title>
 <style>
   body { margin: 0; background: #1c1914; color: #f4efe4; font: 17px/1.5 system-ui, sans-serif; }
   main { max-width: 480px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 28px; }
@@ -32,7 +32,7 @@
     <div class="sub macros" id="macros"></div>
     <ul id="parts" hidden></ul>
   </div>
-  <p id="hint">Поставьте Kcal AI и откройте эту ссылку ещё раз: еда встанет в дневник, останется нажать «Записать».</p>
+  <p id="hint">Поставьте «Дорогой дневник» и откройте эту ссылку ещё раз: еда встанет в дневник, останется нажать «Записать».</p>
   <a class="get" href="https://play.google.com/store/apps/details?id=n7.kcalai">Установить из Google Play</a>
 </main>
 <script>
@@ -52,7 +52,7 @@
   const offer = read();
   if (offer) {
     const from = String(offer.from || '').trim();
-    document.title = 'Kcal AI · ' + offer.food;
+    document.title = 'Дорогой дневник · ' + offer.food;
     document.getElementById('title').textContent = from ? from + ' делится едой' : 'Вам передали еду';
     document.getElementById('food').textContent = offer.food;
     const kcal = Math.round(offer.kcal100 * offer.grams / 100);
@@ -76,7 +76,7 @@
     }
     document.getElementById('card').hidden = false;
   } else {
-    document.getElementById('hint').textContent = 'Ссылка неполная — попросите прислать её ещё раз. Kcal AI — дневник питания, где еду пишут словами.';
+    document.getElementById('hint').textContent = 'Ссылка неполная — попросите прислать её ещё раз. «Дорогой дневник» — дневник питания, где еду пишут словами.';
   }
 </script>
 </body>
