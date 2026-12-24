@@ -49,7 +49,7 @@
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="date">Last updated: December 23, 2026</p>
+    <p class="date">Last updated: December 24, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>Bondcast is an app for Android, iPhone, and iPad that streams video and audio from the camera of your phone or tablet to a server of your choice: your own Bondcast Stream server, any other SRT server, or straight to Twitch. This policy is maintained by the app's developer (i30mb1). Below, "phone" also means a tablet. Anything that is not true for every device is marked "Android" or "iPhone and iPad".</p>
@@ -72,7 +72,7 @@
     <h2>4. Where your stream goes</h2>
     <p>You set the server address yourself — either by hand or by scanning a QR code from your own Bondcast Stream dashboard. Video and audio travel over SRT/SRTLA (or RTMP, when streaming straight to Twitch) directly to that address. There is no server operated by the developer that your stream passes through or is stored on. What happens to the stream after that — who watches it, whether it is recorded — is up to you on your own server, or to the platform you stream to.</p>
     <p>If you turn on the step counter, the number of steps is drawn right into the picture, and viewers see it. The app does not send your steps anywhere apart from the picture.</p>
-    <p>If you turn on the OBS remote, the app connects to OBS on your computer using the address and password from your settings: it switches scenes and starts streaming and recording.</p>
+    <p>The OBS remote switches scenes and starts and stops streaming and recording in OBS on your computer. If you connected the app with the code from the panel, it sends these commands to your own server, which passes them to OBS. While the remote is open, the app asks your server for the state of OBS: scene names and whether streaming and recording are on. On iPhone, iPad and in manual settings the app may connect to OBS directly, using the address and password you entered. None of this reaches the developer.</p>
 
     <h2>5. Stream data for your own computer</h2>
     <p>While you are live, the app can record once a second how the stream is doing and send this to your own server — the same place the stream goes. The panel on your computer uses it to draw connection and heat charts.</p>
@@ -112,7 +112,7 @@
     <p>On iPhone and iPad the system itself reads the QR code, on the device. Google ML Kit is not there, and the scanner sends nothing anywhere. If you allowed sharing analytics with app developers in your iPhone or iPad settings, Apple may show the developer crash reports. You decide this in the system settings; the app itself sends no such reports.</p>
 
     <h2>9. Security</h2>
-    <p>Your Twitch token is stored encrypted on your device. You can protect the connection to your streaming server with a password (SRT passphrase), so video and audio are encrypted and only someone who knows it can connect. Without a password, the stream to your own server is not encrypted. A stream straight to Twitch goes over ordinary RTMP, which is not encrypted, and neither is the OBS remote's connection to your computer. Signing in to Twitch and chat use an encrypted connection.</p>
+    <p>Your Twitch token is stored encrypted on your device. You can protect the connection to your streaming server with a password (SRT passphrase), so video and audio are encrypted and only someone who knows it can connect. Without a password, the stream to your own server is not encrypted. A stream straight to Twitch goes over ordinary RTMP, which is not encrypted, and neither is the OBS remote's connection to your computer. Commands sent through your own server are signed with the password from the code, so it rejects anyone else's. Signing in to Twitch and chat use an encrypted connection.</p>
 
     <h2>10. Children's privacy</h2>
     <p>The app is not intended for children under 13, and it does not knowingly collect information from them.</p>
